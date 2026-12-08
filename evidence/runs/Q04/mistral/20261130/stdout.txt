@@ -1,0 +1,13 @@
+ Design Rationale:
+
+Given the architecture problem of managing a large number of dynamic jobs in a microservices-based system using Kubernetes CronJobs, the architecture decision to embed scheduling logic into the app itself is driven by the following design rationale:
+
+1. Scalability: Kubernetes CronJobs may face scalability challenges when dealing with a large number of dynamic jobs, especially when creating, modifying, and deleting them. Embedding scheduling logic into the app itself can provide better scalability as the app can handle the scheduling of jobs internally without the need for external intervention.
+2. Performance: Managing a large number of CronJobs can lead to performance issues, such as increased resource utilization and longer processing times. By embedding scheduling logic into the app, the microservice can have better control over the scheduling of jobs and can optimize performance accordingly.
+3. Simplicity: Managing a large number of CronJobs can add complexity to the system, as it requires additional configuration management and monitoring. Embedding scheduling logic into the app itself can simplify the system architecture by removing the need for CronJobs and the associated management and monitoring overhead.
+4. Flexibility: Using CronJobs for job scheduling may limit the flexibility of the system, as it requires jobs to be scheduled based on a cron expression. Embedding scheduling logic into the app can provide greater flexibility, allowing jobs to be scheduled based on specific business requirements and conditions.
+5. Control: Embedding scheduling logic into the app can provide better control over the scheduling of jobs, as the app can have direct access to the job data and can make scheduling decisions based on the current state of the system.
+
+However, it's important to note that embedding scheduling logic into the app may add additional operational complexity, as the app would need to be designed to handle scheduling and job management. Additionally, it may require the use of external job scheduling libraries or frameworks, depending on the technology stack. It's recommended to carefully evaluate the trade-offs between using Kubernetes CronJobs and embedding scheduling logic into the app before making a decision. [end of text]
+
+

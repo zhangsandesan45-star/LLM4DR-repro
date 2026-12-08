@@ -1,0 +1,18 @@
+Based on the architecture problem and decision, here's a possible design rationale:
+
+**Problem:** The current architecture is not scalable and flexible enough to support multiple regions and other requirements. The "multitenant backend in 1 file" approach is being considered, but it may not be the best solution.
+
+**Decision:** The decision is to write a Go proxy that launches separate Docker containers with PocketBase. Here's a possible design rationale:
+
+1. **Scalability**: By launching separate Docker containers with PocketBase, the architecture can scale horizontally to support multiple regions and increased traffic. This approach allows for easier management and deployment of resources in different regions.
+2. **Flexibility**: The use of Docker containers provides a high degree of flexibility in terms of deployment and management. Containers can be easily spun up or down to match changing traffic patterns, and can be deployed in different environments (e.g., development, staging, production).
+3. **Separation of Concerns**: The Go proxy acts as an entry point for incoming requests, handling tasks such as routing, authentication, and rate limiting. The PocketBase containers handle the business logic and data storage, keeping the concerns separate and manageable.
+4. **Interoperability**: The Go proxy can be designed to interact with PocketBase using a standardized API, allowing for easy integration and maintenance of the system.
+5. **Portability**: The use of Docker containers and a Go proxy makes the system more portable across different environments and platforms, reducing the risk of vendor lock-in.
+6. **Simplified Maintenance**: With a separate proxy and containerized PocketBase, maintenance and updates can be performed independently, reducing the complexity of the system and making it easier to manage.
+
+In contrast, the "multitenant backend in 1 file" approach may lead to a monolithic architecture that is harder to scale, maintain, and update. It may also make it more challenging to separate concerns and manage different regions and environments.
+
+Overall, the decision to write a Go proxy and launch separate Docker containers with PocketBase provides a more scalable, flexible, and maintainable architecture that can support the requirements of PocketHost v1.0 and beyond. [end of text]
+
+

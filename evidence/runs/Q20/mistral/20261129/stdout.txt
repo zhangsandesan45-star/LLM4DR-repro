@@ -1,0 +1,17 @@
+ The architecture problem at hand is whether it's possible to use GetX's pre-configured widget GetMaterialApp in combination with ShadApp. The decision, however, is to avoid using GetX, especially for beginners.
+
+The rationale behind this decision is as follows:
+
+GetX and ShadApp are two different state management and widget rendering libraries used in Flutter development. GetX is a popular reactive state management library, while ShadApp is a custom widget rendering library that provides advanced shadow effects.
+
+GetX and ShadApp are not officially designed to work together out-of-the-box. Both libraries have their unique ways of managing state and rendering widgets, and they might clash when used in the same project.
+
+Moreover, for beginners, using multiple libraries for similar functionalities can lead to confusion and unnecessary complexity. It's recommended to stick to one state management library to better understand its concepts and usage before exploring other libraries.
+
+Using GetMaterialApp from GetX and ShadApp might require additional configuration and customization, which might not be well-documented. This can lead to unexpected issues and potential bugs in the application.
+
+Instead, it's advisable to choose a single library for state management and stick to it for the entire project. In this case, if you're a beginner, it might be best to start with providers or MobX for state management, as they have good documentation, a large community, and are widely used in the Flutter community. Once you're comfortable with state management, you can explore other libraries like GetX for more advanced features.
+
+So, the decision to avoid using GetX, especially for beginners, is made with the goal of simplifying the learning process, avoiding potential conflicts, and focusing on one library at a time for better understanding and mastery. [end of text]
+
+

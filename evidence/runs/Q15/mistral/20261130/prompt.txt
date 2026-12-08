@@ -1,0 +1,6 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: The Uru patcher was never designed to deal with bundles. It can patch flat files - but not bundles.
+
+Technically - the Uru patcher could approach a bundle as just another folder. But code signing would become an issue. The Uru patcher can add new files to a folder - but it cannot delete files that should no longer be present. This could cause the patcher to merge different versions of a bundle - which would lead to code signing errors.
+Architecture Decision: I would propose adding a "Mac bundle" flag to the manifest. When the Mac bundle flag is encountered - instead of hashing based on a file, Uru will do a folder based hash. It will traverse the tree in alphabetical order and incrementally build a hash of the entire tree.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

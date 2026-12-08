@@ -1,0 +1,10 @@
+ The design rationale behind the architecture decision not to use GetX with ShadApp, even if it's possible to use GetMaterialApp from GetX, is based on a few considerations:
+
+1. GetX and ShadApp are two different state management solutions. GetX is a popular reactive state management library in Flutter, while ShadApp is a state management solution specifically designed for Flutter by Google. Using both of them together might lead to unnecessary complexity and potential conflicts, especially if you are new to either of these libraries.
+2. ShadApp is a simpler and more lightweight alternative to GetX. ShadApp is built on top of Flutter's built-in widget tree, making it easy to use and integrated with the Flutter framework. In contrast, GetX introduces additional concepts and complexity, such as reactive programming and dependency injection, which might not be necessary for simpler applications.
+3. Sticking to one state management solution can make your codebase more consistent and easier to maintain. By choosing ShadApp as your primary state management solution, you can avoid the potential conflicts and confusion that might arise when using multiple state management libraries in the same project.
+4. Learning one state management solution at a time can help you better understand its concepts and best practices. By focusing on mastering ShadApp, you can build a solid foundation in state management concepts and patterns, making it easier to learn and adopt other state management solutions in the future if needed.
+
+In summary, while it might be technically possible to use GetX and ShadApp together, the potential complexity and potential for conflicts make it a suboptimal decision, especially for beginners. Sticking to one state management solution, such as ShadApp, can make your codebase more consistent, easier to maintain, and help you better understand the underlying concepts and best practices. [end of text]
+
+

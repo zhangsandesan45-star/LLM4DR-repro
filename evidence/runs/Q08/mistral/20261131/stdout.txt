@@ -1,0 +1,17 @@
+ Design Rationale:
+
+The architecture problem revolves around securing the ChatBot implementation and maintaining the integrity of User A's identity when embedding it on his website. With the goal of preventing unauthorized access and impersonation, the following design rationale explains the architecture decision.
+
+1. HTTPS: The first step in the architecture decision is to ensure secure communication between the client (user's browser) and the server. By using HTTPS, all data transmitted between the client and server will be encrypted, making it difficult for potential attackers to intercept and obtain sensitive information such as JWTs or login credentials.
+
+2. One-time tokens: Instead of relying on JWTs for identification, the architecture decision proposes the use of one-time tokens. This means that each time a user (customer of User A) accesses the ChatBot on www.websiteUserA.com, a new, unique token is generated and sent to the frontend. This token is then used for making requests to the backend. Once the token has been used, it is added to a blacklist to prevent further usage. This approach ensures that each token can only be used once, thereby minimizing the risk of unauthorized access.
+
+3. Secure token storage: Properly securing the token storage is crucial to the success of this architecture decision. The tokens must be stored encrypted and with access control to prevent attackers from accessing them. Additionally, the backend should be designed with proper access control mechanisms, such as role-based access control, to ensure that only authorized requests are processed.
+
+4. OAuth2 or similar protocol: Implementing a well-established protocol such as OAuth2 can help simplify the process of securely sharing resources with third parties like User A's website. User A can obtain an access token from the backend and use it to authenticate requests to the ChatBot on his behalf. This token can be revoked or expire to ensure its secure usage.
+
+5. Regularly review and update: It is essential to keep up-to-date with the latest security best practices and vulnerabilities. Regularly reviewing and updating the architecture decision and its components will help mitigate any potential threats.
+
+In conclusion, by implementing HTTPS, using one-time tokens, securing token storage, and possibly implementing a protocol like OAuth2, the architecture decision offers a more secure approach to embedding the ChatBot on User A's website while maintaining the integrity of the User A's identity. This design is commonly used by large tech companies to ensure secure authentication and authorization for third-party applications. [end of text]
+
+

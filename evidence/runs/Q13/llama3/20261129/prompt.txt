@@ -1,0 +1,8 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: dbt-labs/dbt-core
+Because you must hard-code your database.schema.table name when setting a foreign key constraint:
+
+DAG dependencies are incorrect
+multi-environment is not supported (it's very hacky)
+Architecture Decision: Instead, we should support ref in foreign key constraint expression - both at the model and column level.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

@@ -1,0 +1,17 @@
+Here is the design rationale for the architecture decision:
+
+**Problem:** Describe best practices for configuration-based ID assigned by building out example FHIR resources.
+
+**Decision:** Create an example resource to hold a list of IDs, but instead of creating a new resource, use the Group resource with a valueCodeableConcept in the characteristic field to store the IDs, and use the quantity field to store an offset to the next ID to use.
+
+**Design Rationale:**
+
+* **Reusing existing resources**: By using the Group resource (which is already defined in the FHIR specification), we can avoid creating a new custom resource, which reduces the complexity of the architecture and makes it easier to maintain.
+* **Abstraction**: The Group resource provides a clear abstraction for grouping related resources, which fits well with the problem of managing a list of IDs. We can leverage this existing abstraction to simplify the solution.
+* **Efficient use of fields**: We use the valueCodeableConcept field to store the IDs, as it is designed to hold a single value. This is more efficient than creating a separate field or resource to store the IDs. Additionally, we use the quantity field to store an offset to the next ID to use, which provides a way to efficiently retrieve the next ID.
+* **Flexibility**: By using the Group resource, we can easily extend the solution to store additional information about the IDs, such as their meaning or context, if needed.
+* **Consistency**: Reusing an existing resource ensures consistency with the FHIR specification and makes it easier for other developers to understand and work with the solution.
+
+Overall, the decision to use the Group resource with a valueCodeableConcept and quantity fields provides a simple, efficient, and flexible solution to the problem of configuration-based ID assignment. [end of text]
+
+

@@ -1,0 +1,17 @@
+The architecture problem discusses the challenges of organizing controller methods in a Symfony application, specifically when dealing with complex use cases that don't fit the traditional paradigm of one entity, one route, one controller, and one folder for templates. The problem raises questions about how to regroup controller methods into controller classes, especially when working with multiple entities and complex logic.
+
+The architecture decision is to adopt the Vertical Slice Architecture (VSA), which involves grouping files specific to a use-case (slice) into a single folder. The decision is driven by the need to simplify the organization of code and make it more maintainable.
+
+Rationale:
+
+1. **Simplification of Code Organization**: VSA simplifies the organization of code by grouping related files together, making it easier to understand the code structure and navigate the project.
+2. **Improved Maintainability**: By separating code into vertical slices, developers can focus on a specific use-case or feature without worrying about the complexity of the entire application.
+3. **Reduced Coupling**: VSA reduces coupling between different parts of the application, as each slice is relatively self-contained and independent.
+4. **Easier Testing**: With VSA, testing becomes easier, as each slice can be tested independently, without affecting other parts of the application.
+5. **Clearer Code Responsibility**: VSA assigns clear responsibility to each slice, making it easier to identify who is responsible for each feature or use-case.
+
+In the context of the architecture problem, VSA helps to address the challenges of organizing controller methods by grouping related files together, making it easier to manage complex use cases that involve multiple entities and logic. By adopting VSA, developers can create a more maintainable, scalable, and easier-to-understand codebase.
+
+In summary, the Vertical Slice Architecture decision provides a clear answer to the question of how to regroup controller methods into controller classes, by separating code into vertical slices, each containing related files and logic. This approach promotes simplicity, maintainability, and reduced coupling, making it an attractive solution for complex Symfony applications. [end of text]
+
+

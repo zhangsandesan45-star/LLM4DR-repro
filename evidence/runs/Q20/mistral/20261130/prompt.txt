@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Is it possible to use Getx pre-configured widget GetMaterialApp in combination with ShadApp? If so, how?
+Architecture Decision: Please, don't use GetX if you can, especially if you are a beginner.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

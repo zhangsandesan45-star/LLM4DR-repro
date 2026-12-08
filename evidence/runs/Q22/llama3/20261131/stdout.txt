@@ -1,0 +1,19 @@
+The design rationale behind the architecture decision is to provide a solution to the architecture problem by leveraging the capabilities of Mapbox/Maplibre and Deck.gl.
+
+The architecture problem states that it is difficult to insert data layers on top of the basemap, which is critical for maintaining geospatial context. The decision to use a "custom style layer" in Mapbox/Maplibre and MapboxOverlay in Deck.gl addresses this problem by allowing developers to render data layers in the same context as the basemap.
+
+Here's a breakdown of the design rationale:
+
+1. **Custom style layer**: By exposing a custom style layer, Mapbox/Maplibre provides a mechanism for developers to inject custom WebGL code into the same context as the basemap. This allows for the creation of custom visualizations that can be overlaid on top of the basemap.
+2. **MapboxOverlay in Deck.gl**: Deck.gl is a JavaScript library for rendering 3D and 2D data in the browser. By implementing the MapboxOverlay, Deck.gl can render its layers in the same context as Maplibre, allowing for seamless integration with the basemap.
+3. **Geospatial context**: By rendering data layers on top of the basemap, developers can maintain geospatial context while still being able to visualize additional data. This is critical for applications that require a deep understanding of geospatial relationships between different data layers.
+
+The architecture decision is designed to address the following requirements:
+
+* Provide a way to insert custom data layers on top of the basemap
+* Allow for seamless integration with the basemap
+* Maintain geospatial context
+
+The decision to use a custom style layer and MapboxOverlay in Deck.gl meets these requirements by providing a flexible and scalable solution for geospatial visualization. It enables developers to create custom visualizations that can be overlaid on top of the basemap, while maintaining the geospatial context that is critical for many applications. [end of text]
+
+

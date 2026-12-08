@@ -1,0 +1,17 @@
+A great architecture-related problem!
+
+The problem is about the location of the repository interface definition. The application layer wants to define the repository interface where it's needed, but the domain layer is advocating for the interface to be defined there.
+
+The architecture decision is: "This is why you define the interface in the domain and the implementation elsewhere."
+
+Here's the design rationale:
+
+1. **Separation of Concerns**: The domain layer is responsible for defining the business logic, entities, and their relationships. It's the responsibility of this layer to define the interfaces that these entities interact with. This keeps the domain layer focused on the business logic and avoids polluting it with infrastructure concerns like data access.
+2. **Domain-Driven Design (DDD)**: In DDD, the domain layer is the core of the application, and it defines the business logic. By defining the repository interface in the domain layer, you're explicitly stating that the repository is an integral part of the business logic and not just a technical concern.
+3. **Interface Stability**: Defining the interface in the domain layer ensures that the interface is stable and won't change frequently. This is important because the application layer relies on this interface to interact with the domain.
+4. **Testability**: By defining the interface in the domain layer, you can write unit tests for the domain logic without worrying about the implementation details of the repository. This makes the tests more robust and less prone to breaking changes.
+5. **Decoupling**: Defining the interface in the domain layer decouples the domain logic from the infrastructure concerns. This allows you to change the implementation of the repository without affecting the domain logic.
+
+In summary, defining the repository interface in the domain layer ensures a clear separation of concerns, interface stability, testability, and decoupling, which are essential principles of good software design. [end of text]
+
+

@@ -1,0 +1,11 @@
+ The architecture problem stated that sometimes we want to have attachments in a certain order, but attachments are an unordered set by default in ActivityStreams. The architecture decision suggests using new orderedX properties to address this issue.
+
+The rationale behind this decision is that by introducing orderedX properties, we can maintain the order of attachments while still adhering to the ActivityStreams specification. The orderedAttachment property is an extension to the ActivityStreams vocabulary and is used as a container for an ordered list of attachment ids.
+
+By using this approach, we can ensure that the order of attachments is preserved, and the standard ActivityStreams representation remains unchanged. This solution provides flexibility and compatibility with existing ActivityStreams implementations while addressing the specific requirement of maintaining the order of attachments.
+
+Furthermore, the compacted representation of the extended JSON-LD document demonstrates that the orderedAttachment property is efficiently represented and can be easily distinguished from the unordered attachment set.
+
+Overall, this design decision provides a practical solution to the problem of maintaining the order of attachments while adhering to the ActivityStreams specification. It strikes a balance between flexibility, compatibility, and the ability to maintain order in the context of attachments. [end of text]
+
+

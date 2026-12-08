@@ -1,0 +1,11 @@
+ The design rationale behind having separate filter methods, one for each use case, in the UsersRepository class, is based on the principles of Clean Architecture. In Clean Architecture, each component of the system is designed to be loosely coupled and independent of others. This allows for better testability, maintainability, and flexibility.
+
+In the given architecture problem, the UsersRepository class is responsible for handling data access related to User entities. The use cases for filtering Users could vary, such as getting Users with contacts, getting Users without contacts, or getting Users with specific contacts. Each of these use cases requires a different filter condition.
+
+By creating a separate filter method for each use case, the UsersRepository class can maintain a clear separation of concerns between data access and business logic. This makes it easier to test each use case independently and ensures that changes to one use case do not unintentionally affect others.
+
+However, it is essential to note that creating a separate filter method for every possible use case might lead to code duplication and increased complexity. Therefore, it's important to evaluate the specific use cases and determine if they truly warrant separate methods or if a single, more flexible filter method would suffice.
+
+In summary, following the Clean Architecture principles, it's recommended to create separate filter methods for each use case to maintain a clear separation of concerns, testability, and flexibility. However, it's essential to balance this approach with the need to minimize code duplication and unnecessary complexity. [end of text]
+
+

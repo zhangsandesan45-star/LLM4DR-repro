@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem states that placing classes implementing the Strategy Pattern in the existing three-layer architecture can be challenging due to potential circular dependencies, especially since these strategies may require access to different services.
+
+To address this problem, an additional layer called "Common" can be introduced. The rationale behind this decision is as follows:
+
+1. Encapsulate shared functionality: The Common layer will serve as a place to put classes that may be required by different services. By doing so, we avoid circular dependencies between services and keep each layer focused on its primary responsibility.
+
+2. Decouple dependencies: By introducing a Common layer, we decouple dependencies between the different parts of our system. Each layer or component will only depend on the Common layer, which in turn will not have any direct dependencies on the Presentation, Services, or Data layers.
+
+3. Improve code organization: Placing utility classes, interfaces, and other shared components in a dedicated Common layer results in better code organization and helps maintain a clean and well-structured architecture.
+
+4. Flexibility: The Common layer allows us to add, modify, or remove functionality with ease, as changes can be made in this layer without affecting other parts of the system directly.
+
+5. Reusability: By encapsulating shared functionality in the Common layer, we can reuse code across multiple services, making our system more modular, maintainable, and extensible.
+
+6. Adherence to the Strategy Pattern: The Strategy Pattern requires that different algorithms or behaviors can be selected at runtime. By placing the strategy classes in the Common layer, we ensure that they are easily accessible and can be swapped out as needed without violating the architecture.
+
+In conclusion, the architecture decision to add a Common layer helps address the problem of placing classes implementing the Strategy Pattern in the existing architecture by providing a decoupled and well-organized way to manage shared functionality, while minimizing the risk of circular dependencies and maintaining the overall structure and integrity of the system. [end of text]
+
+

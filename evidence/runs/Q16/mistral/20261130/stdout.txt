@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem asks for best practices for configuration-based ID assignment in the context of FHIR (Fast Healthcare Interoperability Resources) resources. FHIR is a standard for exchanging healthcare information electronically. One common challenge in implementing FHIR is managing ID assignment in a configuration-based and scalable manner.
+
+The proposed architecture decision is to use a Group resource with no members to store IDs. The IDs would be stored as text in a valueCodeableConcept within the characteristic field. To keep track of the next ID to use, the quantity field would be abused to store an offset to the next ID.
+
+The rationale behind this decision is based on the following considerations:
+
+1. Flexibility: Group resources provide a flexible way to group various types of FHIR resources. In this case, we can use an empty Group resource simply as a container for IDs.
+
+2. Configurability: By storing IDs as text in a valueCodeableConcept, we can easily configure and manage IDs through the FHIR server's configuration interface, making it simpler to update or change IDs without modifying the application code.
+
+3. Scalability: The proposed solution allows for the storage of a large number of IDs within a single resource, making it a scalable solution for managing IDs.
+
+4. Idempotency: The use of a Group resource ensures that multiple instances of the same ID assignment configuration do not conflict with each other, as FHIR servers guarantee the idempotency of Group resources.
+
+5. Extensibility: If the need arises to store additional metadata or attributes related to IDs, the Group resource can be extended by adding child resources or modifying its structure, allowing for the storage of more information.
+
+However, using the quantity field to store an offset to the next ID is considered an abuse of the FHIR specification. It's recommended to use a dedicated ID management system or an extension for ID management, if available, instead of relying on the quantity field for ID management. [end of text]
+
+

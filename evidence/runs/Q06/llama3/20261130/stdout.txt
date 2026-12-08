@@ -1,0 +1,20 @@
+Let's break down the architecture problem and the corresponding architecture decision.
+
+**Architecture Problem:** The issue is that some Azure resources, such as SQL Managed Instance, Application Gateway, and App Service Environment, take a long time to deploy (6+ hours, 2+ hours, and 4+ hours, respectively). This makes it challenging to manage deployments that involve these resources, as they may take a significant amount of time to complete. The problem is how to segregate these long-running tasks in ARM or Bicep templates, especially when deploying infrastructure and application-centric resources in different pipelines.
+
+**Architecture Decision:** The best practice with Bicep is to leverage its dependency graph. The recommendation is to consider the long-running infrastructure resources as "infrastructure fundamentals" and put them in a separate pipeline stage that has more conditionality around when it runs.
+
+**Design Rationale:**
+
+1. **Dependency Graph:** Bicep's dependency graph helps to manage dependencies between resources. By leveraging this feature, you can create a dependency graph that shows the relationships between resources. In this case, the long-running infrastructure resources can be treated as dependencies that need to be fulfilled before the application-centric resources can be deployed.
+2. **Infrastructures Fundamentals:** The long-running infrastructure resources (e.g., SQL Managed Instance, Application Gateway, and App Service Environment) can be considered as "infrastructure fundamentals." These resources provide the underlying infrastructure for the application, and their deployment has a significant impact on the overall deployment time.
+3. **Separate Pipeline Stage:** By putting these infrastructure fundamentals in a separate pipeline stage, you can control when they run. This allows you to run these long-running tasks only when necessary, such as when there is a significant change to the infrastructure or when a new environment is being created.
+4. **Conditionality:** The separate pipeline stage can include conditionality around when it runs. For example, you can set up conditions to only run these long-running tasks when there is a change to the infrastructure or when a new environment is being created.
+
+**Example:**
+
+Suppose you have a pipeline with two stages: `infrastructure` and `application`. The `infrastructure` stage includes the long-running infrastructure resources (e.g., SQL Managed Instance, Application Gateway, and App Service Environment), while the `application` stage includes the application-centric resources (e.g., App Services, App Config, and DBs). The pipeline can be set up to run the `infrastructure` stage only when there is a significant change to the infrastructure or when a new environment is being created. This allows you to control when the long-running tasks are executed.
+
+In summary, by leveraging Bicep's dependency graph and treating long-running infrastructure resources as "infrastructure fundamentals," you can create a pipeline that segregates these tasks and controls when they run. This approach helps to manage deployments that involve long-running tasks and ensures that the infrastructure is properly set up before deploying application-centric resources. [end of text]
+
+

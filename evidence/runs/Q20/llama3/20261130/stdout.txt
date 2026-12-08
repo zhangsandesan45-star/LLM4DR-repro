@@ -1,0 +1,15 @@
+The architecture problem asks whether it's possible to use GetX's pre-configured widget GetMaterialApp in combination with ShadApp, and if so, how. The provided architecture decision is to avoid using GetX if possible, especially for beginners.
+
+The design rationale behind this decision is to prioritize simplicity and ease of use. GetX is a powerful state management library that can be complex and overwhelming for beginners. By advising against using GetX, the decision is encouraging the developer to explore other state management options that may be more suitable for their skill level and project requirements.
+
+In the context of the architecture problem, the decision suggests that instead of trying to combine GetX's GetMaterialApp with ShadApp, the developer should consider alternative approaches to achieving their goals. For example:
+
+1. Use ShadApp's built-in features: ShadApp may have its own state management capabilities that can be leveraged without the need for GetX.
+2. Explore other state management libraries: There are many other state management libraries available, such as Provider, Riverpod, or BLoC, that may be more suitable for the project's requirements and the developer's skill level.
+3. Implement a simple state management solution: If the project's requirements are relatively simple, the developer may be able to implement a basic state management solution without using a third-party library.
+
+By avoiding GetX and exploring alternative approaches, the developer can create a more maintainable, scalable, and easy-to-understand architecture that meets their project's needs.
+
+In summary, the architecture decision is not about dismissing GetX as a viable option, but rather about encouraging the developer to consider the trade-offs and potential complexity that comes with using GetX, and instead, opt for simpler and more beginner-friendly solutions. [end of text]
+
+

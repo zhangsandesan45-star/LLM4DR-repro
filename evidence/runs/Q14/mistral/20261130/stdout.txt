@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem at hand is the inefficient usage of resources by the Pulumi Kubernetes Operator when provisioning multiple stacks that results in high CPU and memory consumption. This issue is particularly pronounced when there are no git changes, leading to underutilized resources and unnecessary costs.
+
+To address this problem, the proposed architecture decision is to decouple the "npm install" and "pulumi up" functionality from the operator pod into a separate worker pod. This design solution offers several benefits:
+
+1. Resource utilization: By decoupling the build and deployment processes, the operator pod can be scaled back to minimal requirements, reducing unnecessary resource usage when there are no git changes. The worker pods can then be created on-demand, provisioned with the necessary resources, and terminated once the stack provisioning is complete.
+
+2. Scalability: With the separation of responsibilities, the operator can scale more effectively in response to the number of stacks being provisioned. The operator can manage the assignment of worker pods to individual stacks, ensuring that each stack has the required resources during provisioning, without affecting other stacks.
+
+3. Fault tolerance: The worker pods can be designed to be ephemeral, meaning they can be easily recreated in case of failures. This ensures that even if a worker pod encounters an issue during stack provisioning, another worker pod can be quickly provisioned to take its place, ensuring minimal downtime for the affected stack.
+
+4. Cost optimization: By only creating worker pods when needed, the organization can save on unnecessary resource costs. This design approach allows for the efficient utilization of resources and minimizes costs during periods when no stack provisioning is taking place.
+
+5. Improved monitoring: With the separation of the operator and worker pods, it becomes easier to monitor and manage the resources being consumed by each component. This improved visibility can help in identifying bottlenecks and optimizing resource usage, further reducing costs and improving overall performance.
+
+Overall, decoupling the "npm install" and "pulumi up" functionality from the operator pod into a separate worker pod offers a more efficient, scalable, and cost-effective solution to the problem of high resource consumption during stack provisioning, particularly when there are no git changes. [end of text]
+
+

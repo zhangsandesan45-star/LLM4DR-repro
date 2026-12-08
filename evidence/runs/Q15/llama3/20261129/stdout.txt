@@ -1,0 +1,13 @@
+The architecture problem states that the Uru patcher was not designed to handle bundles, specifically Mac bundles, due to issues with code signing and file deletion. The problem arises because the patcher can add new files to a folder but cannot delete files that should no longer be present, which could lead to code signing errors.
+
+The proposed architecture decision is to add a "Mac bundle" flag to the manifest, which would instruct the Uru patcher to use a folder-based hash instead of a file-based hash. This decision is motivated by the following design rationale:
+
+1. **Code signing**: By using a folder-based hash, the Uru patcher can ensure that the integrity of the bundle is maintained, even if files are added or deleted. This approach would allow the patcher to correctly hash the bundle and prevent code signing errors.
+2. **Traversal and ordering**: Traversing the bundle tree in alphabetical order ensures that the hash is constructed consistently and reliably, which is essential for maintaining the integrity of the code.
+3. **Incremental hashing**: Building the hash incrementally allows the Uru patcher to efficiently compute the hash of the bundle, even for large bundles with many files.
+4. **Manifest-based control**: By introducing the "Mac bundle" flag in the manifest, the Uru patcher can be configured to handle bundles specifically, without requiring significant changes to the underlying code. This approach allows for a controlled and targeted solution to the problem.
+5. **Compatibility**: The proposed solution does not require modifications to the underlying patching mechanism, ensuring that the Uru patcher remains compatible with existing file-based patches.
+
+Overall, the proposed architecture decision provides a simple and effective solution to the problem of handling Mac bundles with the Uru patcher. By introducing a "Mac bundle" flag and using a folder-based hash, the Uru patcher can ensure the integrity of the bundle and maintain code signing while efficiently handling the patching process. [end of text]
+
+

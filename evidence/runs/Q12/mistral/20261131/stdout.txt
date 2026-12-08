@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem revolves around managing room inventory for a specific date and ensuring that a room is held for a user for a duration of 5 minutes before completing the reservation process. The primary goal is to prevent two users from booking the same room during this period.
+
+The initial approach discussed in the problem includes checking the cache for inventory, implementing a locking mechanism, and showing an error message when a room is not available. However, this approach introduces some challenges:
+
+1. Implementing a locking mechanism: Implementing a locking mechanism can be complex and error-prone. Ensuring that the lock is released after the 5-minute window and handling race conditions can add complexity to the system.
+2. Scalability: The locking mechanism may not be scalable, especially in a high-traffic system where multiple users are trying to reserve rooms concurrently.
+
+To address these challenges, the architecture decision suggests using a database to manage held reservations with an explicit expiry time. This approach has the following benefits:
+
+1. Atomicity: The database transaction ensures that all the operations are executed atomically, making it easier to manage the reservation process.
+2. Scalability: The database is designed to handle concurrent transactions, ensuring that the system can scale to handle a high volume of requests.
+3. Predictability: With a defined expiry time, the system can predict when the held reservation will expire, allowing other users to book the room once the reservation expires.
+4. Simplifying the locking mechanism: By using a database, you can simplify the locking mechanism, as the database itself acts as a locking mechanism by preventing other users from making changes to the inventory during the reservation process.
+
+Overall, using a database to manage held reservations with an explicit expiry time provides a more robust and predictable solution for managing room inventory and ensuring that a room is held for a user for a duration of 5 minutes. It simplifies the locking mechanism and ensures that the system remains scalable in high-traffic scenarios. [end of text]
+
+

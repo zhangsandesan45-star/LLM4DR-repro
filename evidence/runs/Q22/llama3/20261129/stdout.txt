@@ -1,0 +1,14 @@
+The architecture problem highlights the limitation of current Python-based geospatial visualization libraries in allowing users to overlay data layers on top of the basemap, especially when it comes to maintaining geospatial context. The architecture decision focuses on using Mapbox/Maplibre's "custom style layer" feature, which allows users to write WebGL code that can be rendered in the same context as Maplibre.
+
+The design rationale behind this architecture decision is to provide a solution that addresses the limitation of the current libraries. By leveraging the "custom style layer" feature, users can now create a custom layer that can be overlaid on top of the basemap, effectively allowing them to maintain geospatial context.
+
+Here are some key design considerations that led to this decision:
+
+1. **Familiarity with WebGL**: The use of WebGL in the "custom style layer" feature assumes that users are familiar with WebGL and its capabilities. This expertise is necessary to effectively utilize this feature and create a custom layer that can be overlaid on top of the basemap.
+2. **Customization**: The "custom style layer" feature provides a high degree of customization, allowing users to create a layer that is tailored to their specific needs. This customization is critical in maintaining geospatial context, as users can design the layer to display data in a way that is meaningful to their specific use case.
+3. **Rendering in the same context**: By rendering the custom layer in the same context as Maplibre, users can ensure that the layer is properly aligned with the basemap and other data layers. This alignment is essential for maintaining geospatial context.
+4. **Deck.gl integration**: The integration with Deck.gl's MapboxOverlay feature allows users to leverage Deck.gl's capabilities for rendering data layers. This integration provides a powerful toolset for creating custom layers that can be overlaid on top of the basemap.
+
+In conclusion, the architecture decision to use Mapbox/Maplibre's "custom style layer" feature, combined with the integration with Deck.gl, provides a solution that addresses the limitation of current geospatial visualization libraries. This decision enables users to create custom layers that can be overlaid on top of the basemap, maintaining geospatial context and providing a high degree of customization. [end of text]
+
+

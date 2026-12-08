@@ -1,0 +1,32 @@
+A great problem!
+
+The architecture decision is to embed the scheduling logic within the app itself, rather than relying on Kubernetes CronJobs. Here's the design rationale:
+
+**Concerns with using Kubernetes CronJobs:**
+
+1. **Scalability**: Creating, modifying, and deleting thousands of CronJobs can lead to increased complexity and potential performance bottlenecks.
+2. **Management**: Managing and monitoring a large number of CronJobs can become cumbersome, especially if the scheduler needs to interact with other microservices.
+3. **Flexibility**: CronJobs are designed for cron-style scheduling, which might not be suitable for all types of dynamic jobs.
+
+**Rationale for embedding scheduling logic:**
+
+1. **Control**: By embedding the scheduling logic within the app, you have greater control over the scheduling process and can optimize it for your specific use case.
+2. **Flexibility**: You can implement a custom scheduling algorithm that's tailored to your application's requirements, allowing for more flexibility in job scheduling.
+3. **Simplification**: By avoiding the overhead of managing CronJobs, you simplify the overall system architecture and reduce the complexity of your microservice.
+4. **Performance**: Embedding the scheduling logic within the app can lead to better performance, as you can optimize the scheduling process for your specific use case.
+5. **Integration**: With the scheduling logic embedded, you can more easily integrate the scheduler with other microservices, as it's now part of the same application.
+
+**Potential alternatives:**
+
+1. **Use a dedicated scheduler library**: Instead of embedding the scheduling logic within the app, you can use a dedicated scheduler library (e.g., Quartz, Zato, or Celery) that provides a more robust and scalable scheduling solution.
+2. **Design a custom scheduler**: If you still want to use a distributed scheduler, you can design a custom scheduler that's tailored to your specific use case and integrates with your microservices architecture.
+
+**Best practices:**
+
+1. **Implement a job queue**: Use a job queue (e.g., RabbitMQ, Amazon SQS, or Apache Kafka) to manage the scheduling of jobs, allowing you to decouple the scheduler from the job creation process.
+2. **Monitor and observe**: Implement monitoring and observability tools to track the performance and scalability of your scheduling logic, ensuring you can identify and address any potential issues.
+3. **Test and iterate**: Thoroughly test your scheduling logic and iterate on its design and implementation to ensure it meets your performance and scalability requirements.
+
+By embedding the scheduling logic within the app, you can create a more efficient, scalable, and maintainable solution that meets the specific needs of your microservices architecture. [end of text]
+
+

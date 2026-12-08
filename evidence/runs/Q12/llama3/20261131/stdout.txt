@@ -1,0 +1,19 @@
+The design rationale behind using a database to store hold rows with an explicit expiry time is to provide a mechanism for locking a room for 5 minutes while ensuring consistency and scalability. Here's a breakdown of the design:
+
+1. **Consistency**: When a user attempts to hold a room, the system needs to ensure that the room is still available and not already held by someone else. By storing the hold rows in a database, the system can maintain a consistent view of the inventory even in the presence of concurrent requests.
+2. **Optimistic concurrency**: The database ensures that the system can detect conflicts and resolve them accordingly. For example, if two users attempt to hold the same room simultaneously, the database will prevent the second user from holding the room if the first user's hold row has not yet expired.
+3. **Scalability**: Using a database allows the system to scale horizontally by adding more nodes or instances. This is particularly important when dealing with high-traffic systems or large volumes of data.
+4. **Avoidance of locks**: By storing hold rows in a database, the system avoids the need for traditional locking mechanisms, which can lead to performance issues and deadlocks.
+5. **Flexibility**: The use of a database allows for easy modifications to the hold duration (in this case, 5 minutes) or the inventory management logic without affecting the underlying architecture.
+6. **Expiry time**: The explicit expiry time ensures that hold rows are automatically removed from the database after the specified duration, avoiding clutter and ensuring that the inventory remains up-to-date.
+
+In this design, the Reservation service would:
+
+1. Check the cache for the inventory data (as described in the problem statement).
+2. If a room is available, the service would insert a hold row into the database with the current timestamp and an expiry time 5 minutes in the future.
+3. The service would then wait for the hold row to expire or be removed (e.g., due to a cancellation or another user holding the same room).
+4. If another user attempts to hold the same room, the database would detect the conflict and prevent the second user from holding the room.
+
+By using a database to store hold rows with an explicit expiry time, the system can provide a scalable, consistent, and flexible solution for managing room holds and inventory. [end of text]
+
+

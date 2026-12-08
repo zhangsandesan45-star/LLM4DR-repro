@@ -1,0 +1,17 @@
+The architecture problem states that in the dbt-labs/dbt-core, when setting a foreign key constraint, you must hard-code your database.schema.table name, which leads to the following issues:
+
+* DAG dependencies are incorrect: This means that the dependencies between models (or tables) are not accurately represented, making it difficult to manage and maintain the data pipeline.
+* Multi-environment support is not supported: The hard-coded schema.table names make it challenging to support multiple environments (e.g., dev, prod, staging) with different schema.table names.
+
+The proposed architecture decision is to support the `ref` keyword in foreign key constraint expressions at both the model and column levels.
+
+The design rationale behind this decision is to provide a more flexible and scalable way to define foreign key constraints, which would address the issues mentioned above. Here are some potential benefits:
+
+1. **Improved DAG dependencies**: By allowing `ref` in foreign key constraint expressions, dbt can accurately represent the dependencies between models and tables, making it easier to manage and maintain the data pipeline.
+2. **Enhanced multi-environment support**: With `ref` support, you can define foreign key constraints that reference columns from other models or tables, regardless of the environment. This would enable more flexible and reusable data pipelines.
+3. **Simplified data modeling**: By decoupling the foreign key constraint definition from the specific schema.table names, data modelers can focus on the logical relationships between data entities, rather than worrying about the physical implementation details.
+4. **Improved maintainability**: With `ref` support, changes to the data model or schema can be made without affecting the foreign key constraints, making it easier to maintain and evolve the data pipeline over time.
+
+The design decision is based on the principle of **separation of concerns**, where the data model (logical relationships) is decoupled from the physical implementation (schema.table names). By providing a more flexible and expressive way to define foreign key constraints, dbt can better support complex data pipelines and more efficiently manage dependencies between models and tables. [end of text]
+
+

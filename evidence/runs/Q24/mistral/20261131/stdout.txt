@@ -1,0 +1,11 @@
+ The architecture decision suggests that instead of relying on an automatic discovery mechanism within sql_exporter for target databases, users should be responsible for generating and managing the configuration file. This decision is based on a few considerations:
+
+1. Flexibility: By allowing users to generate and manage the configuration file, they have more control and flexibility over which databases are scraped and how frequently. This can be especially important in complex environments where there are multiple databases or dynamic database configurations.
+2. Configuration Management: Organizations often use configuration management systems like Ansible, Puppet, or Chef to manage and configure their infrastructure. This architecture decision allows users to leverage these tools to generate and update the sql_exporter configuration file as needed.
+3. Security: Automatic database discovery can introduce potential security risks, especially in large or complex environments. Allowing users to manually configure the sql_exporter configuration file reduces the risk of accidentally discovering and scraping unintended databases.
+4. Scalability: In larger environments, automatic database discovery can put additional load on the database server and might not be scalable. By allowing users to manage the configuration file, they can optimize the scraping process and minimize the impact on the database server.
+5. Simplicity: By not implementing automatic database discovery within sql_exporter, the codebase can remain simpler and more focused on its primary goal of scraping and exporting SQL metrics.
+
+In summary, the architecture decision to allow users to manage the sql_exporter configuration file provides more flexibility, control, and security while reducing the load on the database server and keeping the codebase simple. However, it requires users to be responsible for managing the configuration file, which can be a trade-off depending on the specific use case and environment. [end of text]
+
+

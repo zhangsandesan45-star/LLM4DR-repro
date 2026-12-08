@@ -1,0 +1,16 @@
+The design rationale behind this architecture decision is to resolve the issue of the Uru patcher not being able to handle bundles (specifically Mac bundles) while ensuring code signing integrity.
+
+The problem statement indicates that the Uru patcher can technically treat a bundle as just another folder, but this approach would lead to code signing issues due to the inability to delete files that should no longer be present. This could result in the patcher merging different versions of a bundle, causing code signing errors.
+
+To address this issue, the architecture decision proposes adding a "Mac bundle" flag to the manifest. When this flag is encountered, the Uru patcher will change its behavior to calculate a hash based on the entire folder tree, rather than individual files. This approach ensures that the patcher can accurately identify and update bundles while maintaining code signing integrity.
+
+The design rationale behind this decision can be broken down into several key points:
+
+1. **Preserve code signing integrity**: By calculating a hash based on the entire folder tree, the Uru patcher ensures that the patching process does not compromise code signing integrity. This is critical in maintaining the trustworthiness of the patched bundle.
+2. **Accurately identify and update bundles**: The "Mac bundle" flag allows the Uru patcher to differentiate between bundles and regular files. This enables the patcher to accurately identify and update bundles, ensuring that the patching process is effective and efficient.
+3. **Avoid merging different versions of a bundle**: By traversing the folder tree in alphabetical order and incrementally building a hash, the Uru patcher avoids the risk of merging different versions of a bundle, which could lead to code signing errors.
+4. **Flexibility and extensibility**: The addition of the "Mac bundle" flag provides a clear and explicit indication of when the Uru patcher should use a folder-based hash calculation. This approach allows for flexibility and extensibility, as the patcher can be easily modified to support other types of bundles or file structures.
+
+In summary, the architecture decision to add a "Mac bundle" flag to the manifest and change the hash calculation behavior when encountering this flag is a deliberate and intentional design choice that addresses the architecture problem while maintaining code signing integrity, accurately identifying and updating bundles, avoiding merging different versions of a bundle, and providing flexibility and extensibility. [end of text]
+
+

@@ -1,0 +1,24 @@
+A delightful problem!
+
+The architecture problem is asking whether it's possible to use GetX's pre-configured widget `GetMaterialApp` in combination with ShadApp. `GetMaterialApp` is a pre-configured widget that provides a basic Material Design app setup, while ShadApp is a themeable app template.
+
+The architecture decision, "Please, don't use GetX if you can, especially if you are a beginner," seems counterintuitive at first. Let's dive into the design rationale behind this decision.
+
+**Reason 1: Overengineering**
+GetX is a powerful library that provides a lot of functionality out of the box, including a pre-configured `MaterialApp` widget. However, this pre-configuration might lead to overengineering, especially for a beginner. ShadApp, on the other hand, is a simpler themeable app template that provides a more straightforward way to build a Material Design app. By choosing ShadApp, you might avoid unnecessary complexity.
+
+**Reason 2: Limited flexibility**
+When using `GetMaterialApp`, you're locked into GetX's architecture and design decisions. This might limit your flexibility in customizing your app's architecture and design. ShadApp, being a separate library, provides a more modular approach, allowing you to choose the modules and components you need, giving you more control over your app's architecture.
+
+**Reason 3: Dependency management**
+GetX is a larger library that includes many dependencies, some of which might not be necessary for your specific use case. By choosing ShadApp, you can avoid unnecessary dependencies and keep your app's dependency graph more manageable.
+
+In summary, the architecture decision "Please, don't use GetX if you can, especially if you are a beginner" is based on the following design rationales:
+
+* Avoiding overengineering by choosing a simpler, more straightforward approach with ShadApp.
+* Maintaining flexibility by not being locked into GetX's architecture and design decisions.
+* Managing dependencies more effectively by choosing a smaller, more focused library like ShadApp.
+
+Of course, if you do need the specific features and functionality provided by GetX, using `GetMaterialApp` in combination with ShadApp might still be a viable option. However, for a beginner or for a simple app, ShadApp might be a more suitable choice. [end of text]
+
+

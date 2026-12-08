@@ -1,0 +1,28 @@
+**Architecture Problem Analysis**
+
+The problem is related to organizing controller methods into controller classes in a Symfony application. The author is concerned about how to structure the code when dealing with complex use cases that don't fit into the traditional 1-entity/1-route/1-controller/1-folder paradigm.
+
+The author mentions specific examples, such as persisting a relation between two or three entities, generating a picture with GD from the content of multiple entities, and big projects with complex use cases. The author is seeking guidance on how to decide which controller class to add a new method to.
+
+**Architecture Decision Analysis**
+
+The architecture decision is to use the Vertical Slice Architecture (VSA) approach, where files are organized into a single folder based on a specific use case or slice. This means that all files related to a particular use case are kept together, regardless of technical concerns or patterns.
+
+**Rationale for the Architecture Decision**
+
+The VSA approach addresses the architecture problem by providing a clear and consistent way to organize code. When dealing with complex use cases, it's essential to keep related files together to maintain a clear understanding of the code's purpose and functionality.
+
+The VSA approach offers several benefits:
+
+1. **Improved code organization**: By grouping files by use case, it's easier to identify and locate related code.
+2. **Reduced complexity**: Complex use cases are broken down into smaller, more manageable pieces, making it easier to understand and maintain the code.
+3. **Increased cohesion**: Files related to a specific use case are kept together, reducing the need to jump between different parts of the codebase to understand a particular functionality.
+4. **Easier refactoring**: With a clear understanding of the code's purpose and functionality, refactoring becomes easier and less prone to introducing errors.
+
+In the context of the problem, the VSA approach provides a clear criterion for choosing which controller class to add a new method to: simply identify the use case or slice that the method belongs to and add it to the corresponding folder.
+
+**Conclusion**
+
+The Vertical Slice Architecture approach is an effective solution to the architecture problem of organizing controller methods into controller classes in a Symfony application. By grouping files by use case, the VSA approach improves code organization, reduces complexity, increases cohesion, and makes refactoring easier. This approach provides a clear criterion for adding new methods to controller classes, making it an attractive solution for complex use cases in big projects. [end of text]
+
+

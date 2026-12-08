@@ -1,0 +1,19 @@
+ Design Rationale:
+
+Given the architecture problem of doing a major overhaul of PocketHost for version 1.0, with the need to support multiple regions and considering the benefits of using Go for architectural changes, the decision to write a Go proxy that launches separate Docker containers with PocketBase has the following design rationale:
+
+1. Scalability and Flexibility: By writing a Go proxy, we can achieve a scalable and flexible architecture for PocketHost. Go is known for its robustness and efficiency, which is essential for a hosting platform like PocketHost. Additionally, using separate Docker containers for each instance of PocketBase enables us to scale up or down as needed, providing better resource utilization and improved performance.
+
+2. Improved Separation of Concerns: This approach allows for a clear separation of concerns between the proxy and PocketBase. The proxy will handle external communication, including routing requests to the appropriate container for a given tenant, while PocketBase will focus on managing tenant data. This separation makes it easier to maintain and update each component independently.
+
+3. Support for Multiple Regions: By using separate Docker containers for each instance of PocketBase, we can easily support multiple regions. These containers can be deployed to various data centers or regions, enabling lower latency and faster response times for users in those areas.
+
+4. Simplified Configuration and Deployment: Writing a Go proxy simplifies configuration and deployment. Instead of managing a monolithic application, we can manage smaller, separate components that can be easily configured and deployed using tools like Docker Compose or Kubernetes.
+
+5. Enhanced Security: Using separate Docker containers for PocketBase instances provides better security. Each tenant's data will be isolated within its own container, reducing the risk of data leaks, and each container can be updated and patched independently to address security vulnerabilities.
+
+6. Reduced Complexity: The Go proxy approach reduces complexity by breaking down the monolithic architecture into smaller, loosely coupled components. This makes it easier to understand, test, and maintain the system as it evolves.
+
+7. Future Proof: This design decision is future-proof as it allows for easier integration of additional features and improvements. The Go proxy and PocketBase components can be evolved independently, enabling us to adapt to new requirements, technologies, and architectural patterns as the need arises. [end of text]
+
+

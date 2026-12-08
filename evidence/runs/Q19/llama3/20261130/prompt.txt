@@ -1,0 +1,11 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Hello,
+This thread is not about a specific problem but a broader design discussion :
+
+In Symfony, how do you regroup a bunch of controller methods into a bunch of controller classes ?
+
+I mean, it's pretty obvious when you design a CRUD for an orphan entity but what about persisting a relation between 2 ou 3 entities ? What about generating a picture with GD from the content of 3 different entities in the model ? There are many use cases that don't fit into the paradigm 1-entity/1-route/1-controller/1-folder for templates.
+
+Particularly in a big project, what's your first criterion to choose the controller class you'll append a new method into ?
+Architecture Decision: I’m currently a big fan of the Vertical Slice Architecture where instead of grouping files by whatever pattern or technical concern, you put all files specific to a slice (aka use-case) into a single folder.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

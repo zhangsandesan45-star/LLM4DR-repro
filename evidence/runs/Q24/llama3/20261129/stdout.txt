@@ -1,0 +1,13 @@
+The architecture problem highlights the need for auto-discovery of target databases for the sql_exporter. The existing scrapers like postgres_exporter and pg_exporter have a built-in mechanism to discover available databases on the PostgreSQL instance. However, sql_exporter does not have this feature, which leads to the need for an external solution.
+
+The architecture decision suggests that users should organize or generate their configuration with the desired information obtained from configuration management systems or available APIs. In light of this decision, the design rationale can be explained as follows:
+
+1. **Decentralized Discovery**: By not providing a built-in mechanism for auto-discovery, the sql_exporter architecture decision encourages users to take ownership of their configuration management. This approach allows for more flexibility and control over the discovery process, as users can use their preferred configuration management system or API to obtain the necessary information.
+2. **Standardized Configuration**: By requiring users to obtain the desired information through configuration management systems or APIs, the sql_exporter ensures that the configuration is standardized and consistent across all environments. This reduces the complexity and increases the maintainability of the configuration.
+3. **Scalability**: A decentralized approach to discovery allows for easier scaling of the sql_exporter. Users can create custom solutions to handle discovery and configuration management, which can be tailored to their specific needs and environment.
+4. **Flexibility**: By not providing a built-in mechanism for auto-discovery, the sql_exporter offers more flexibility to users. Users can choose the discovery method that best suits their needs, whether it's through configuration management systems, APIs, or even custom scripts.
+5. **Domain Expertise**: The architecture decision assumes that users have domain expertise in their specific environment and can effectively manage their configuration. This approach recognizes that users are best equipped to understand their own environment and can make informed decisions about their configuration.
+
+In summary, the architecture decision to rely on users for configuration management and discovery is a deliberate design choice that prioritizes flexibility, scalability, and standardization. While it may require more effort from users, this approach allows for a more tailored and effective solution that meets their specific needs. [end of text]
+
+

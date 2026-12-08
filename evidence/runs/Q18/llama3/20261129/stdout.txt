@@ -1,0 +1,16 @@
+The architecture problem is that the default behavior of an unordered set (attachment) does not allow for specifying a particular order. This is a common issue in many data models, especially when dealing with ordered collections.
+
+The architecture decision is to introduce new orderedX properties, which allows for specifying the order of the attachments. In this case, the orderedAttachment property is used to define the order of the attachments.
+
+The design rationale behind this decision is to provide a way to differentiate between the unordered set of attachments and the ordered list of attachments. By introducing a new property, orderedAttachment, it is clear that the order of the attachments is important and should be taken into account when processing or rendering the data.
+
+The benefits of this decision are:
+
+1. **Readability and maintainability**: The code becomes more readable and maintainable, as the intention of the developer is clear. It is easy to understand that the attachments should be in a particular order.
+2. **Flexibility**: The new property allows for more flexibility in the data model. It is possible to have both unordered and ordered attachments, which can be useful in different scenarios.
+3. **Avoid ambiguity**: The decision avoids ambiguity in the data model, as it is clear that the order of the attachments is important and should be taken into account.
+4. **Compliance with AS2**: The decision is compliant with the Activity Streams 2.0 (AS2) specification, which allows for ordered lists of attachments.
+
+In conclusion, the introduction of new orderedX properties provides a way to specify the order of attachments, making the data model more readable, maintainable, flexible, and compliant with AS2. [end of text]
+
+

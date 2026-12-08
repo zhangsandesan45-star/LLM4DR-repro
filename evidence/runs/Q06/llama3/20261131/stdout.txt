@@ -1,0 +1,32 @@
+The problem is that long-running tasks, such as deploying SQL Managed Instance, Application Gateway, and App Service Environment, can take several hours to complete, which can become a bottleneck in the deployment process. The question is whether there is a recommended approach to segregate these long-running tasks in ARM or Bicep, and if Bicep has a "don't wait for result" option.
+
+The architecture decision is to leverage Bicep's dependency graph to handle long-running tasks. The rationale is that these infrastructure fundamentals should be deployed in a separate pipeline stage, which would have more conditionality around when it runs. This approach allows for more flexibility and control over the deployment process.
+
+Here's a breakdown of the design rationale:
+
+1. **Infrastructure fundamentals**: The services mentioned, such as SQL Managed Instance, Application Gateway, and App Service Environment, are considered infrastructure fundamentals because they provide the underlying infrastructure for the application. They are critical components that need to be deployed correctly, but they don't necessarily need to be deployed in the same pipeline as the application-centric components (App Services, App Config, DBs, etc.).
+2. **Conditionality**: By deploying these infrastructure fundamentals in a separate pipeline stage, you can add conditionality around when they run. For example, you can run these stages only when a change is made to the infrastructure, or only when a specific environment is updated. This allows for more flexibility and control over the deployment process.
+3. **Dependency graph**: Bicep's dependency graph allows you to define dependencies between resources and modules. By leveraging this feature, you can ensure that the infrastructure fundamentals are deployed correctly and in the correct order, even if they take several hours to complete.
+4. **Don't wait for result**: Bicep does not have a built-in "don't wait for result" option, but you can achieve this by using the `dependsOn` keyword to define dependencies between resources. This allows you to deploy resources asynchronously, without waiting for the previous resources to complete.
+
+Example of how you can use the `dependsOn` keyword to deploy resources asynchronously:
+```bicep
+resource sqlManagedInstance 'Microsoft.Sql/managedInstances@2022-05-01' = {
+  name: 'mySqlManagedInstance'
+  location: 'eastus'
+  dependsOn: [appServicePlan]
+}
+
+resource appServicePlan 'Microsoft.Web/serverFarms@2022-05-01' = {
+  name: 'myAppServicePlan'
+  location: 'eastus'
+  tags: {
+    environment: 'dev'
+  }
+}
+```
+In this example, the `sqlManagedInstance` resource depends on the `appServicePlan` resource, but it doesn't wait for the `appServicePlan` to complete before deploying. This allows the `sqlManagedInstance` to be deployed asynchronously.
+
+Overall, the architecture decision is to leverage Bicep's dependency graph and `dependsOn` keyword to handle long-running tasks and deploy infrastructure fundamentals in a separate pipeline stage with conditionality. This approach provides more flexibility and control over the deployment process, and allows for more efficient and scalable infrastructure deployments. [end of text]
+
+

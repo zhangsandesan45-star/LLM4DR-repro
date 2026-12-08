@@ -1,0 +1,39 @@
+The architecture problem you've described is a classic example of a multi-tiered architecture, where you have a separation of concerns between the authentication and authorization logic and the business logic of the microservices. The architecture decision you've chosen is to implement an API Gateway to handle the authentication and authorization logic, and then forward the requests to the intended microservices.
+
+Here's a breakdown of the design rationale behind each step of the architecture decision:
+
+**1. Design the API Gateway:** The API Gateway is responsible for handling the incoming requests and forwarding them to the appropriate microservices. In your case, the API Gateway will handle authentication and authorization, which means it will validate the incoming requests using the existing security configuration from your already built app.
+
+**Rationale:** The API Gateway is designed to be a single entry point for all incoming requests. It acts as a reverse proxy, allowing you to decouple the authentication and authorization logic from the business logic of the microservices. By centralizing the authentication and authorization logic, you can provide a single point of control for managing access to your microservices.
+
+**2. Create a new Spring Boot app:** You create a new Spring Boot app that will serve as your API Gateway. This app will be responsible for receiving all incoming requests and forwarding them to the appropriate microservices.
+
+**Rationale:** Creating a new Spring Boot app for the API Gateway allows you to decouple the API Gateway logic from the existing application. This makes it easier to manage and maintain each component separately.
+
+**3. Configure the API Gateway:** In the API Gateway app, configure the routes for each microservice. For example, you can define routes like /users that will be forwarded to the user service. You can also configure the authentication and authorization filters to validate the incoming requests using the existing security configuration from your already built app.
+
+**Rationale:** Configuring the API Gateway allows you to define the routes and authentication/authorization filters for each microservice. This provides a centralized way to manage access to each microservice.
+
+**4. Implement request forwarding:** Once the request is authenticated and authorized, forward it to the intended microservice. You can use Spring's RestTemplate or WebClient to make HTTP requests to the microservices.
+
+**Rationale:** Implementing request forwarding allows you to decouple the API Gateway from the microservices. This means that you can change the implementation of each microservice without affecting the API Gateway.
+
+**5. Handle responses:** Receive the response from the microservice and return it to the client. You can also handle any error scenarios and provide appropriate error messages.
+
+**Rationale:** Handling responses allows you to provide a unified interface for the client to interact with the microservices. This provides a single point of contact for the client to access the microservices.
+
+In terms of the flow of requests, you can choose to have the request go to the intended service and then to the auth service, or vice versa. Both approaches have their pros and cons. Here's a breakdown of each approach:
+
+**Approach 1: Request goes to intended service and then to auth service**
+
+* Pros: This approach allows you to authenticate and authorize the request before it reaches the intended service. This provides better security and control over access to the microservices.
+* Cons: This approach may introduce additional latency and complexity in the request flow.
+
+**Approach 2: Request goes to auth service and then to intended service**
+
+* Pros: This approach allows you to validate the authentication and authorization logic before forwarding the request to the intended service. This provides better security and control over access to the microservices.
+* Cons: This approach may introduce additional complexity in the request flow and may require additional configuration to handle the authentication and authorization logic.
+
+In your case, since you already have the authentication and authorization logic implemented in the existing app, it makes sense to implement the API Gateway to forward the requests to the intended microservices after authenticating and authorizing the requests. This approach provides better security and control over access to the microservices, while also reducing the complexity in the request flow. [end of text]
+
+

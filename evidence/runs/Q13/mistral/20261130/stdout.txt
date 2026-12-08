@@ -1,0 +1,16 @@
+ Design Rationale:
+
+The architecture problem at hand is related to the limitation of hard-coding database schema.table names when setting foreign key constraint in dbt-labs/dbt-core. This limitation leads to issues such as incorrect DAG dependencies and lack of support for multi-environment configurations.
+
+The proposed architecture decision aims to address these issues by introducing support for ref in foreign key constraint expression at both model and column levels.
+
+The design rationale behind this decision is as follows:
+
+1. Flexibility and Configurability: By supporting ref in foreign key constraints, dbt-core will provide more flexibility and configurability to users. Users will be able to define their database schema.table names in a more dynamic way, making it easier to manage changes and configurations across different environments.
+2. Improved Dependency Management: With ref support, dbt-core will be able to accurately manage dependencies between models. This will help to avoid issues caused by incorrect dependencies and ensure that models are executed in the correct order.
+3. Multi-Environment Support: Support for ref in foreign key constraints will also enable multi-environment configurations. Users will be able to define their database schema.table names based on their specific environment, allowing them to easily manage and configure their data models across different environments.
+4. Improved Performance: By reducing the need for hard-coding database schema.table names, dbt-core will also improve performance. Users will no longer need to manually update their models whenever there are changes to the schema.table names, reducing the risk of errors and the time required to make updates.
+
+Overall, the proposed architecture decision to support ref in foreign key constraint expression at both model and column levels addresses the limitations of the current architecture problem and provides several benefits, including improved flexibility, dependability, and performance. [end of text]
+
+

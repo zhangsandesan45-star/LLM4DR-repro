@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: One of the downsides of most, if not all, Python-based geospatial visualization libraries is that it is impossible to insert one or more data layers into the basemap such that place names are on top of the data layers. This is critical in my view for maintaining geospatial context. Is it possible in lonboard to perform this interleaving?
+Architecture Decision: Mapbox/Maplibre expose a "custom style layer" where a user can write WebGL that gets added to the same context as Maplibre is already using. Deck.gl implements this with MapboxOverlay, so you can render some deck layers in the same context as Maplibre.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

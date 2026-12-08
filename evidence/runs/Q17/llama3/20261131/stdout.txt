@@ -1,0 +1,16 @@
+Here is the design rationale for the architecture decision:
+
+**Problem:** Deny or Audit resources without Encryption with a customer-managed key (CMK) is not part of the policy list, which may lead to a lack of recommendation on the scope. This issue arises because some policy initiatives are not used or recommended, which can compromise the security and control of sensitive resources.
+
+**Decision:** Best practice is to have as much control over the key lifecycle as possible, which can only be achieved using CMK to encrypt the Data Encryption Key (DEK).
+
+**Design Rationale:** The decision to prioritize CMK for encrypting DEK is rooted in the principle of least privilege and the need for fine-grained control over key management. By using a CMK to encrypt the DEK, the organization can:
+
+1. **Maintain control over the key lifecycle**: A CMK allows the organization to manage the creation, rotation, and revocation of keys, ensuring that only authorized personnel have access to the keys.
+2. **Ensure transparency and accountability**: With a CMK, the organization can track all key-related activities, including who accessed the key, when, and for what purpose.
+3. **Meet regulatory requirements**: Many regulatory bodies, such as GDPR, HIPAA, and PCI-DSS, require organizations to implement robust key management practices, including the use of CMKs.
+4. **Improve security**: Encrypting the DEK with a CMK provides an additional layer of security, making it more difficult for unauthorized entities to access the encrypted data.
+
+In summary, the decision to prioritize CMK for encrypting DEK is based on the need for fine-grained control over key management, ensuring transparency, accountability, and compliance with regulatory requirements, while also improving overall security. [end of text]
+
+

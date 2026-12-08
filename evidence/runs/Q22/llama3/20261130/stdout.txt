@@ -1,0 +1,17 @@
+Here's a breakdown of the design rationale behind the architecture decision:
+
+**Problem**: The inability to insert data layers on top of the basemap in geospatial visualization libraries, specifically in the context of place names, is a limitation in maintaining geospatial context.
+
+**Decision**: To address this issue, Mapbox/Maplibre exposes a "custom style layer" that allows users to write WebGL code and render it in the same context as Maplibre. Deck.gl uses MapboxOverlay to achieve this.
+
+**Design Rationale**:
+
+1. **Separation of Concerns**: By exposing a custom style layer, Mapbox/Maplibre decouples the basemap rendering from the data layer rendering. This allows developers to focus on rendering their own data layers on top of the basemap, without modifying the underlying Maplibre code.
+2. **Flexibility**: The custom style layer provides a flexible way for developers to customize the rendering of their data layers. This can be achieved through WebGL, which gives developers full control over the rendering process.
+3. **Contextual Rendering**: By rendering the data layers in the same context as Maplibre, the place names can be overlaid on top of the data layers, maintaining the geospatial context.
+4. **Composability**: The use of MapboxOverlay in Deck.gl demonstrates the composability of the custom style layer. This allows developers to combine multiple data layers and render them on top of the basemap, creating a rich and interactive visualization experience.
+5. **Performance**: Rendering data layers on top of the basemap using WebGL can improve performance by reducing the number of requests to the server and minimizing the amount of data transferred.
+
+In summary, the architecture decision allows for a flexible and customizable way to render data layers on top of the basemap, maintaining geospatial context and providing a rich visualization experience. By separating concerns, providing flexibility, and promoting composability, the custom style layer addresses the limitations of traditional geospatial visualization libraries. [end of text]
+
+

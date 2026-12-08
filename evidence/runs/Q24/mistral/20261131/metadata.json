@@ -1,0 +1,54 @@
+{
+  "case_id": "#Discussion 539",
+  "model_sha256": "a62468bbef4a991a59c574c04f424c0c2241f33b68b5119403b86935b41977ea",
+  "started": "2026-11-30T08:55:43.084796+08:00",
+  "finished": "2026-11-30T08:55:51.000079+08:00",
+  "returncode": 0,
+  "model": "mistral",
+  "seed": 20261131,
+  "runtime_arguments": [
+    "-dev",
+    "Vulkan1",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-n",
+    "1024",
+    "--temp",
+    "0.7",
+    "--seed",
+    "20261131",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0",
+    "--repeat-penalty",
+    "1",
+    "-st",
+    "--no-display-prompt",
+    "--simple-io",
+    "-sys",
+    "",
+    "--no-escape",
+    "-p"
+  ],
+  "source_record": "frozen_evidence/logs/smoke-mistral-20261130-085543-083198",
+  "source_metadata_sha256": "103a2c9880fc2898a33cabbe0a75149523aeed7c9d4debaa662eccc2e49e34f1",
+  "files": {
+    "prompt.txt": {
+      "bytes": 943,
+      "sha256": "255e94f1194a0588bcd27573a9055c814620500dfc9cf4ec34693c1d4d88200c"
+    },
+    "stdout.txt": {
+      "bytes": 2034,
+      "sha256": "eb36d46e6564559d70977b158d107513a1d3b352260a530b97f2a2260b736be4"
+    },
+    "stderr.txt": {
+      "bytes": 2485,
+      "sha256": "8fb77166974f5ab03cac73fce05143394bcbe7da90ab9ae5723d45665f897118"
+    }
+  }
+}

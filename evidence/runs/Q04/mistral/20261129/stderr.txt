@@ -1,0 +1,29 @@
+0.00.135.282 I llama_completion: llama backend init
+0.00.135.287 I llama_completion: load the model and apply lora adapter, if any
+0.02.904.441 I cmn          init: llama threadpool init, n_threads = 24
+0.02.961.619 I llama_completion: chat template is available, enabling conversation mode (disable it with -no-cnv)
+0.02.961.625 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.02.961.660 I llama_completion: chat template example:
+[INST] You are a helpful assistant
+Hello [/INST]Hi there</s>[INST] How are you? [/INST]
+0.02.961.660 I 
+0.02.961.674 I system_info: n_threads = 24 (n_threads_batch = 24) / 32 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.961.676 I 
+0.02.962.441 I sampler seed: 20261129
+0.02.962.456 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 0, top_p = 1.000, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.700
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.962.460 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> ?top-k -> ?typical -> ?top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+0.02.962.461 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 1024, n_keep = 1
+0.02.962.461 I 
+0.10.935.070 I common_perf_print:    sampling time =     325.09 ms
+0.10.935.072 I common_perf_print:    samplers time =     280.84 ms /   919 tokens
+0.10.935.073 I common_perf_print:        load time =    2715.31 ms
+0.10.935.074 I common_perf_print: prompt eval time =     107.43 ms /   240 tokens (    0.45 ms per token,  2234.03 tokens per second)
+0.10.935.075 I common_perf_print:        eval time =    7503.57 ms /   678 runs   (   11.07 ms per token,    90.36 tokens per second)
+0.10.935.075 I common_perf_print:       total time =    7973.45 ms /   918 tokens
+0.10.935.076 I common_perf_print: unaccounted time =      37.36 ms /   0.5 %      (total - sampling - prompt eval - eval) / (total)
+0.10.935.077 I common_perf_print:    graphs reused =        674
+0.10.935.077 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

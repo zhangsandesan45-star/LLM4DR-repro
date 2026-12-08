@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem describes the challenge of separating classes that are designed based on Object-Oriented Programming (OOP) principles, specifically classes that inherit from one another, into microservices. This issue arises because microservices are designed to be independent and decoupled, and the presence of inheritance and code coupling between classes can create dependencies and interconnections between microservices.
+
+The architecture decision suggests that if such coupling is discovered between microservices, it needs to be addressed. The rationale behind this decision is that microservices are intended to be self-contained and decoupled, with clear boundaries and minimal dependencies between them. Having code coupling between microservices can lead to a number of problems, including:
+
+1. Increased complexity: When microservices are dependent on one another, the overall architecture becomes more complex, making it harder to understand and maintain.
+2. Slow development and deployment: Changes to one microservice that requires changes to another microservice can slow down development and deployment, as each microservice must be built, tested, and deployed separately.
+3. Scalability issues: Microservices that are tightly coupled can make it difficult to scale individual services independently, as changes to one service can impact the scalability of another service.
+
+To address the issue of coupling between microservices, there are several design patterns and practices that can be employed, including:
+
+1. Dependency Injection: Instead of having classes inherit from one another, dependency injection can be used to provide the necessary dependencies to classes at runtime.
+2. API Gateway: An API gateway can be used to provide a single entry point for clients to access multiple microservices, while also implementing cross-cutting concerns like security and rate limiting.
+3. Event Driven Architecture: Instead of direct dependencies between microservices, events can be used to decouple microservices and enable asynchronous communication between them.
+
+In summary, the architecture decision to address the issue of code coupling between microservices is based on the need to maintain decoupled and independent microservices with clear boundaries and minimal dependencies. The decision to address coupling is important to ensure that each microservice can be developed, deployed, and scaled independently, and that the overall architecture remains simple, scalable, and maintainable. [end of text]
+
+

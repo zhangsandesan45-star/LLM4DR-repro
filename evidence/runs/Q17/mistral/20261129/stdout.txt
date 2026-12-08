@@ -1,0 +1,13 @@
+ Design Rationale:
+
+The architecture problem at hand is related to Azure Policy and the lack of recommendation for denying or auditing resources without encryption using a customer-managed key (CMK). It's important to note that this decision might not align with Microsoft's specific best practices but rather with the broader cloud security best practices.
+
+The primary reason for this architecture decision is the importance of maintaining control over the key lifecycle. When we encrypt data using a customer-managed key, we are able to manage and control the access to those keys. This is a crucial aspect of securing sensitive data in the cloud, as it provides us with greater flexibility, visibility, and ultimately, more control over our encryption keys.
+
+By using CMK to encrypt the Data Encryption Keys (DEK), we ensure that the DEKs are also protected with our own encryption keys. This adds an additional layer of security, as the DEKs themselves are encrypted and not directly accessible by Azure or any other third party.
+
+Although this decision might not be part of the recommended Microsoft policies, it is in line with best practices for cloud security. By implementing this design, we are able to better align with industry standards and regulations, such as the General Data Protection Regulation (GDPR) and the Health Insurance Portability and Accountability Act (HIPAA), which emphasize the importance of key management and control.
+
+In conclusion, the architecture decision to use CMK for encryption and managing the DEKs is based on the importance of maintaining control over the encryption key lifecycle, which is a critical aspect of securing sensitive data in the cloud. By implementing this design, we can better adhere to industry standards and regulations, and ultimately, provide a more robust and secure solution for our organization. [end of text]
+
+

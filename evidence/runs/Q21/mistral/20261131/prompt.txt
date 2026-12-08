@@ -1,0 +1,8 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I would need some guidance about how to integrate Fief with a FastAPI service. Also, what are the best practices and architecture patterns to consider.
+
+The way I envision the integration with Fief is:
+It should handle all user management, authentication, session management, JWT Token lifecycle, user attributes and methods for user lifecycle. My apps should query Fief whenever there is a user event involved, like registration, authentication, session validation, tokens management, permissions and roles.
+Since Fief support custom user fields via the methods exposed in "user-fields", I was thinking to leverage this capability to extend users fields for the context of my application, and only keep a cache copy of the object in my local context via the session management context. The alternative would be to copy the user locally to the context of my app and fetch UID, Email and other shared fields from Fief (comes syncing the data disadvantage).
+Architecture Decision: Regarding user fields, you can indeed have a local cache
+Please provide the design rationale of the architecture decision in light of the architecture problem.

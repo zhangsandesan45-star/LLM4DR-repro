@@ -1,0 +1,11 @@
+ Design Rationale:
+
+The architecture problem at hand is that the Uru patcher is not able to handle bundles effectively due to its design limitations. The patcher can only patch flat files and not bundles, and dealing with bundles as just another folder introduces complications such as code signing issues and the inability to delete files that should no longer be present.
+
+The proposed architecture decision aims to address this problem by adding a "Mac bundle" flag to the manifest. When this flag is encountered, Uru will switch from hashing individual files to hashing the entire folder and its contents. This approach allows the patcher to handle bundles as a single entity, ensuring that all files within the bundle are patched consistently while preserving the intended structure and code signing of the bundle.
+
+The rationale behind this decision is that bundles are a common packaging format for macOS applications, and it is essential for patching tools to support them effectively. By adopting a folder-based hashing approach, the patcher can maintain the integrity of the bundle as a whole while still providing the necessary patching capabilities. This approach ensures that any modifications to the bundle's contents are applied consistently and correctly, reducing the likelihood of errors or inconsistencies.
+
+Additionally, this design decision allows the patcher to maintain the intended structure and code signing of the bundle, which is crucial for ensuring the stability and security of the application being patched. By considering the specific constraints and limitations of the architecture problem and the requirements of the target platform, the proposed architecture decision offers a practical and effective solution that addresses the underlying issue while minimizing potential complications and risks. [end of text]
+
+

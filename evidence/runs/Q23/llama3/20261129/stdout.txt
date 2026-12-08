@@ -1,0 +1,19 @@
+Based on the architecture problem and decision, here's a possible design rationale:
+
+**Problem:** The current architecture is showing signs of strain and limitations, particularly with the need to support multiple regions and a "multitenant backend in 1 file" approach. The team has learned a lot from previous versions and is looking to make significant changes to improve the architecture.
+
+**Decision:** Instead of rewriting PocketHost in Go, the team is considering writing a Go proxy that launches separate Docker containers with PocketBase.
+
+**Rationale:**
+
+1. **Gradual evolution**: Rather than undergoing a complete rewrite of PocketHost in Go, the team is opting for a more incremental approach. Writing a Go proxy that interacts with existing PocketBase containers allows for a gradual transition to a new architecture, with minimal disruption to the existing system.
+2. **Preserve existing investments**: By reusing the existing PocketBase infrastructure, the team can leverage the investments made in the previous versions of PocketHost, such as the knowledge gained from developing the system, and the existing infrastructure and resources.
+3. **Flexibility and scalability**: The proposed approach allows for greater flexibility and scalability. The Go proxy can be designed to handle multiple regions and tenants, while the PocketBase containers can be scaled independently to meet specific demands.
+4. **Reduced risk**: By not rewriting the entire PocketHost system in Go, the team is reducing the risk associated with a major overhaul. The Go proxy can be tested and validated independently before being integrated with the existing system.
+5. **Hybrid approach**: The combination of Go and PocketBase allows for a hybrid approach, where the Go proxy can leverage the strengths of both technologies. Go can handle the proxying and routing, while PocketBase can focus on providing a robust and scalable backend.
+6. **Easier maintenance and updates**: With the Go proxy and PocketBase containers, maintenance and updates become more manageable. The Go proxy can be updated independently of the PocketBase containers, allowing for a more agile development process.
+7. **Future-proofing**: The proposed approach provides a foundation for future growth and evolution. As new technologies and requirements emerge, the Go proxy and PocketBase containers can be adapted to support them, without requiring a complete rewrite of the system.
+
+By considering a Go proxy that launches separate Docker containers with PocketBase, the team can achieve a more incremental and iterative approach to architecture evolution, while preserving existing investments and minimizing risks. [end of text]
+
+

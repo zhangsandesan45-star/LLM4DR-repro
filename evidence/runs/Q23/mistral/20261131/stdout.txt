@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The architecture problem revolves around the need for architectural changes to support multiple regions and the consideration of using Go for the major overhaul of PocketHost. The decision to write a Go proxy that launches separate Docker containers with PocketBase addresses the following concerns:
+
+1. Scalability and Flexibility: The architecture decision allows for the horizontal scaling of PocketHost by launching multiple instances of PocketBase in separate containers. Each container can be deployed in different regions, ensuring better availability and faster response times for users in those regions. Also, using Go as the language for the proxy adds flexibility as it's known for its efficient concurrency model and strong standard library, which can help manage the communication between the containers and provide additional features if needed.
+
+2. Decoupling and Maintainability: By using a Go proxy as an intermediary between the client requests and the PocketBase instances, we decouple the frontend from the backend. This separation makes it easier to maintain, deploy, and update the components independently. The proxy can also be responsible for managing the load balancing, authentication, and other necessary functionalities, further enhancing the overall system's maintainability.
+
+3. Modularity and Future Proofing: The architecture decision allows for a more modular approach to the system. Each PocketBase container represents a distinct unit that can be easily replaced or updated, providing a more robust foundation for future enhancements, integrations, or even the addition of new features.
+
+4. Simplifying Deployment: The decision to use Docker containers makes the deployment process simpler, as the containers can be easily replicated and managed across multiple regions. This approach also allows for consistent environments and easier rollbacks if needed.
+
+Overall, the architecture decision to write a Go proxy that launches separate Docker containers with PocketBase addresses the architectural needs of the PocketHost project by providing scalability, flexibility, decoupling, modularity, and simplified deployment, making it a suitable solution for the major overhaul leading up to v1.0. [end of text]
+
+

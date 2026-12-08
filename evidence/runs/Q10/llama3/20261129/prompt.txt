@@ -1,0 +1,49 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Consider the following example in C# that I see in many languages of a use case that registers the user with the system, normally I always see a single execute or invoke function to perform the use case action.
+
+public class SignUp
+{
+
+    private readonly IRepository _repo;
+
+    public SignUp(IRepository repo)
+    {
+        _repo = repo;
+    }
+
+    public User Execute(UserData data) 
+    {
+        return _repo.CreateUser(data);
+    }
+
+}
+The user may already exist, an error may also occur, or there may be an error validating some information such as email and password, and I must pass this same information back to the controller so that it can pass the correct response code (500, 201, 200, 400...).
+
+Thinking like this, I don't see much point in a single function doing all this work, so if I, for example, make it return an enum with the status of the operation, and also create a GetError() function to obtain a possible error that occurred during the operation or similar Is this ok or does this violate solid's principle of single responsibility?
+Architecture Decision: little is gained if you move all of that code somewhere else. It doesn't much matter whether you move that code to a private helper method on the Controller, or to a separate Signup class:
+
+public class SignUp
+{
+    private readonly IRepository _repo;
+
+    public SignUp(IRepository repo)
+    {
+        _repo = repo;
+    }
+
+    public ActionResult Execute(UserData data) 
+    {
+       // Lots of complicated code, including:
+        var user = _repo.CreateUser(data);
+        // More complicated code goes here...
+
+        return OkObjectResult(user);
+    }
+}
+This would imply that your Controller action now looks like this:
+
+public ActionResult SignUp(UserData data)
+{
+    return new SignUp(_repo).CreateUser(data);
+}
+Please provide the design rationale of the architecture decision in light of the architecture problem.

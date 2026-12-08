@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem at hand is related to the rigidity of hard-coding database schema names when defining foreign key constraints in dbt-core. This rigidity leads to several issues, including incorrect DAG dependencies and lack of support for multi-environment configurations.
+
+The proposed architecture decision aims to address these issues by introducing support for ref in foreign key constraint expressions, both at the model and column levels.
+
+The rationale behind this decision is as follows:
+
+1. Flexibility: By allowing the use of ref in foreign key constraints, dbt-core will enable users to dynamically refer to other tables or columns in their schema. This flexibility will help mitigate the issue of incorrect schema name hardcoding and the resulting DAG dependencies errors.
+
+2. Multi-Environment Support: Supporting ref in foreign key constraints will also enable dbt-core to handle multi-environment configurations more effectively. Since ref can be used to reference objects in the current or other environments, users will be able to define constraints that work across different environments without resorting to hacks.
+
+3. Improved Maintainability: The use of ref in foreign key constraints will lead to more maintainable and scalable dbt models. As schemas and table structures evolve, being able to easily update foreign key constraints by referencing other objects will save time and reduce the risk of errors.
+
+4. Better Schema Versioning: Support for ref in foreign key constraints will allow for better schema versioning. By keeping foreign key constraints independent of specific table names, it becomes easier to apply schema changes and manage upgrades without disrupting data integrity.
+
+5. Enhanced Testing and Automation: The ability to reference other objects in the schema in foreign key constraints will make it easier to test and automate database deployments. Users can write scripts and tests that check the integrity of constraints based on ref, ensuring that changes are applied consistently across the schema.
+
+In conclusion, the architecture decision to support ref in foreign key constraint expressions addresses the issues of incorrect DAG dependencies and lack of multi-environment support in dbt-core. By introducing this feature, dbt-core will offer more flexibility, maintainability, and scalability, ultimately improving the overall user experience. [end of text]
+
+

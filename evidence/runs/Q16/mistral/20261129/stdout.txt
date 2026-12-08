@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem asks for best practices for configuration-based ID assignment using FHIR resources. FHIR (Fast Healthcare Interoperability Resources) is a standard for exchanging healthcare information electronically. One common challenge in healthcare systems is managing unique IDs for various resources.
+
+The proposed architecture decision involves creating a Group resource to store IDs. While creating a separate resource for IDs might seem like a good solution, it introduces additional complexity and requires more processing time during resource creation or updates. Instead, utilizing the existing FHIR Group resource with no members seems like a more practical solution for managing IDs.
+
+Here's the design rationale behind this decision:
+
+1. Minimizing complexity and processing time: By using the Group resource, we avoid the need to introduce a new resource type for ID management. This simplifies the system design, streamlines development, and reduces the processing time for resource creation or updates.
+
+2. Utilizing existing features: The Group resource already supports the storage of valueCodeableConcepts within its characteristic field. Assigning IDs as text values in a valueCodeableConcept is a valid use case and adheres to the FHIR standard. This ensures that the IDs are easily accessible and interoperable with other systems.
+
+3. Repurposing the quantity field: To maintain a list of IDs, one can "abuse" the quantity field in the Group resource to store an offset to the next ID to use. This approach ensures the IDs are maintained in sequence and allows for easy access to the next available ID when needed.
+
+4. Ensuring data integrity: Since the Group resource is an official FHIR resource type, it is designed to ensure data integrity. This means that the IDs stored within this resource will be secure and easily accessible to authorized users, ensuring that data consistency is maintained.
+
+5. Maintaining flexibility: This design also provides flexibility, as the IDs can be managed as part of a Group resource, which can have other characteristics or members if needed. This can help reduce the overall number of resources and maintain a more organized and cohesive data model.
+
+In summary, using a Group resource with IDs stored as text in a valueCodeableConcept and an offset value in the quantity field is an effective approach for configuration-based ID assignment with FHIR resources. This design decision minimizes complexity, utilizes existing features, ensures data integrity, and provides flexibility. [end of text]
+
+

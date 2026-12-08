@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The architecture problem discusses the challenge of organizing controller methods into classes in Symfony, particularly when dealing with complex use cases that involve multiple entities or generating output from multiple model components. The traditional 1-entity/1-route/1-controller/1-folder approach can become limiting and inflexible as projects grow in size and complexity.
+
+The Vertical Slice Architecture (VSA) decision proposes a solution where files specific to a particular use case or slice are grouped together within a single folder. VSA is an alternative to the more common Horizontal or Layered Architecture and offers several benefits in organizing Symfony applications:
+
+1. Simplified dependencies: With VSA, the dependencies between files within a slice are usually simpler and well-defined, reducing the complexity of managing inter-file dependencies.
+2. Improved code organization: Grouping files related to a specific use case together makes it easier to find and maintain related code.
+3. Encourages a more modular design: VSA encourages breaking down applications into smaller, self-contained units that can be developed, deployed, and maintained more effectively.
+4. Increased reusability: By grouping all files related to a use case, it becomes easier to reuse components and logic between related parts of an application.
+5. Better separation of concerns: VSA allows for a clear separation of concerns, with each slice focusing on a specific functionality, leading to cleaner, more maintainable code.
+
+In summary, the Vertical Slice Architecture can help address the challenges of organizing controller classes and methods in Symfony by providing a more natural way to group related files together based on their use cases or functionalities. This leads to improved organization, simplified dependencies, increased code reusability, and better separation of concerns. [end of text]
+
+

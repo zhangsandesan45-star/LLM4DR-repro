@@ -1,0 +1,21 @@
+The architecture problem presents a common challenge in managing long-running tasks in Azure Resource Manager (ARM) or Bicep deployments. The goal is to find a way to segregate these tasks from the rest of the deployment pipeline to avoid unnecessary delays.
+
+The architecture decision suggests leveraging Bicep's dependency graph to manage long-running tasks. Here's a breakdown of the design rationale:
+
+1. **Infrastructure fundamentals**: The services mentioned (SQL Managed Instance, Application Gateway, App Service Environment) are considered infrastructure fundamentals because they provide the underlying infrastructure for the application. They are crucial for the application's functionality but are not directly related to the application's logic.
+2. **Separate pipeline stage**: By putting these infrastructure fundamentals in a separate pipeline stage, you can control when they run. This allows you to decouple the long-running tasks from the rest of the deployment pipeline, ensuring that they don't block the deployment of application-centric resources (e.g., App Services, App Config, DBs).
+3. **Conditionality**: The separate pipeline stage can have more conditionality around when it runs. For example, you can create a separate pipeline trigger that runs the infrastructure fundamentals only when a specific change is made to the architecture. This ensures that the long-running tasks are only executed when necessary.
+4. **Bicep's dependency graph**: Bicep's dependency graph allows you to model the relationships between resources and dependencies. By leveraging this feature, you can create a graph that represents the dependencies between resources and infrastructure fundamentals. This enables Bicep to intelligently determine the order in which resources are deployed, taking into account the dependencies and dependencies between infrastructure fundamentals.
+
+The design rationale is to decouple the long-running tasks from the rest of the deployment pipeline, allowing for more flexibility and control over when these tasks are executed. By using Bicep's dependency graph, you can ensure that the infrastructure fundamentals are deployed in the correct order, while also allowing for more conditionality around when they run.
+
+In summary, the architecture decision is to leverage Bicep's dependency graph to manage long-running tasks by:
+
+* Separating infrastructure fundamentals from application-centric resources
+* Creating a separate pipeline stage for infrastructure fundamentals
+* Adding conditionality around when the infrastructure fundamentals stage runs
+* Using Bicep's dependency graph to model dependencies and dependencies between resources and infrastructure fundamentals
+
+This approach provides a more flexible and controlled way to manage long-running tasks in Azure deployments. [end of text]
+
+

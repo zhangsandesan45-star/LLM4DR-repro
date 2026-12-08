@@ -1,0 +1,13 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I encountered this system design question in a interview and I didn't have the best answer.
+
+The question is: we want to hold a room for 5 mins for a user, how do we do that?
+
+The inventory data looks like this:
+
+Hotel-id room_type_id date total_inventory total_reserved
+123 001 2023-09-30 100 99
+123 001 2023-10-01 100 96
+The flow is once the user in the reservation detail page, the Reservation service first checked in cache for the inventory, then now there should be some kind of locking mechanism to lock a room for 5 mins. For 2023-09-30, there's still one room available so user A can proceed to the actual booking. If at the same time user B is trying to do the same thing, the system will know somehow there's a lock on this particular room type on this date and there is no more room available to book, hence the system will show "this room is not available"
+Architecture Decision: I'd actually consider a database of some sort which inserts hold rows with an explicit expiry time on them
+Please provide the design rationale of the architecture decision in light of the architecture problem.

@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The architecture problem at hand is related to Azure/Enterprise-Scale and the lack of a recommendation in Azure Policy Initiatives to deny or audit resources without Encryption with a customer-managed key (CMK). This issue arises due to the importance of data security and the need for organizations to have control over their encryption keys.
+
+The architecture decision to use customer-managed keys (CMKs) to encrypt Data Encryption Keys (DEKs) is based on best practices for cloud security. By using CMKs, organizations can maintain full control over their encryption keys, allowing them to manage their key lifecycle, ensuring data confidentiality, and meeting compliance requirements.
+
+Microsoft provides various encryption options in Azure, including Azure Managed Keys, which offer ease of use, automatic key rotation, and integration with various Azure services. However, there are scenarios where organizations may prefer using CMKs for added control and flexibility.
+
+In this architecture decision, the importance of having control over the encryption key lifecycle outweighs the convenience of using Azure Managed Keys. By using CMKs to encrypt DEKs, organizations can ensure that they retain control over their encryption keys, which is a crucial aspect of maintaining data security, especially in large-scale enterprise environments where data security is paramount.
+
+Moreover, while Microsoft may not recommend this approach as their 'best practice,' adhering to 'cloud security best practices' should always take priority. This decision aligns with the principle of "Shared Responsibility Model" in Azure, where Microsoft is responsible for the underlying infrastructure and organizations are responsible for managing their data and encryption keys.
+
+In conclusion, the architecture decision to use CMKs to encrypt DEKs addresses the architecture problem by allowing organizations to maintain control over their encryption keys, ensuring data confidentiality, and adhering to cloud security best practices. This decision may not be the recommended approach by Microsoft but aligns with the importance of maintaining control over key lifecycle for large-scale enterprise environments. [end of text]
+
+

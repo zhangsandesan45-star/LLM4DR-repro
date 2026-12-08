@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I'm looking at doing a major overhaul of PocketHost in prep for v1.0, and I'm considering switching to Go because we learned a lot from the previous versions of PocketHost and are in need of some architectural changes to support multiple regions, etc. It would be a good time to switch, and probably the last chance. The "multitenant backend in 1 file" approach is showing a lot of appeal, too.
+Architecture Decision: The alternative is to write a Go proxy that launches separate Docker containers with PocketBase. 
+Please provide the design rationale of the architecture decision in light of the architecture problem.

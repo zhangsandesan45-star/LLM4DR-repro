@@ -1,0 +1,16 @@
+ Design Rationale:
+
+The architecture problem at hand is the deployment of long-running tasks, such as SQL Managed Instances, Application Gateways, and App Service Environments, which can significantly increase the overall deployment time. These tasks are considered infrastructure fundamentals since they form the foundation of the application and cannot be easily replaced or updated without substantial effort.
+
+The architecture decision suggests leveraging Bicep's dependency graph to address this issue. By putting these long-running tasks in a separate pipeline stage, we can decouple them from the application-centric components (App Services, App Config, DBs, etc.) that have shorter deployment times. This approach allows us to control when the infrastructure fundamentals are deployed and provides more conditionality around the deployment process.
+
+The benefits of this design include:
+
+1. Improved deployment speed: By separating the long-running tasks from the application-centric components, the overall deployment time for application updates and changes can be significantly reduced, as the application-centric components can be deployed independently of the infrastructure fundamentals.
+2. Increased control and flexibility: By controlling when the infrastructure fundamentals are deployed, we can ensure that they are only deployed when necessary, reducing the risk of unintended changes or errors. This approach also allows for more efficient use of resources and better utilization of pipeline capacity.
+3. Better error handling and rollback: Separating the infrastructure fundamentals into a separate pipeline stage enables better error handling and rollback capabilities. If an error occurs during the deployment of an infrastructure fundamental, we can easily roll back the entire pipeline, ensuring that the application-centric components remain unaffected.
+4. Improved security: By deploying the infrastructure fundamentals in a separate pipeline, we can implement additional security measures, such as multi-factor authentication, access controls, and network security groups, to protect these critical components during deployment and in production.
+
+In conclusion, the architecture decision to separate the long-running tasks into a separate pipeline stage, leveraging Bicep's dependency graph, is a recommended approach to address the issue of extended deployment times for infrastructure fundamentals in ARM or Bicep. This design allows for improved deployment speed, increased control and flexibility, better error handling and rollback, and improved security. [end of text]
+
+

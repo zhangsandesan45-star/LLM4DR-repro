@@ -1,0 +1,14 @@
+The design rationale behind using new `orderedX` properties to solve the problem of having attachments in a certain order is to provide a more explicit and flexible way of representing ordered collections within the Activity Streams 2.0 (AS2) vocabulary.
+
+In the original AS2 specification, attachments are defined as an unordered set, which can lead to issues when trying to ensure a specific order for attachments. The introduction of new `orderedX` properties, such as `orderedAttachment`, allows for the explicit representation of ordered collections within AS2.
+
+By using `orderedAttachment` instead of `attachment`, you can specify a list of attachments in a particular order. This provides several benefits:
+
+1. **Explicit ordering**: With `orderedAttachment`, you can clearly indicate the desired order of attachments, making it easier to understand and work with the data.
+2. **Flexibility**: The `orderedAttachment` property allows for the representation of ordered collections in a way that is consistent with the AS2 vocabulary, while still being flexible enough to accommodate different use cases.
+3. **Improved compactability**: By separating the ordered and unordered attachments, the compact representation of the data becomes more intuitive and easier to understand.
+4. **Better support for use cases**: The introduction of `orderedAttachment` enables support for use cases where ordered attachments are required, such as in applications that rely on specific ordering rules.
+
+In summary, the use of new `orderedX` properties, such as `orderedAttachment`, provides a more explicit and flexible way of representing ordered collections within AS2, addressing the problem of having attachments in a certain order. This design decision enables better support for use cases that require ordered attachments, while also improving the compactability and understandability of the data. [end of text]
+
+

@@ -1,0 +1,14 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I am currently facing a problem with creating an iFrame for my ChatBot.
+
+The Situation is as follows. User A wants to embed my ChatBot on his website www.websiteUserA.com. User A is recognized by my Backend when he accesses myapp.com and logs in securely using Google Auth.
+
+The problem now is that the customers of User A, that are accessing www.websiteUserA.com, need to also be identified as customers of User A. To do that, I thought of introducing a jwt, that I could use the setup claims that I can later check and validate upon making a request.
+
+The problem now, is that if I expose the Token in any kind of form to the frontend. Anyone, a "Hacker", would then be able to identify as "Customer of User A" and could theoretically use the ChatBot on his own Website, while having User A be accounted for all the usage.
+
+This is sadly not possible under any circumstances, to allow such easy impersonation.
+Can you please help me? I Don't know how I should secure my application, as whatever approach I choose, I still find myself vulnerable. Can anyone recommend me a better approach? How do big Tech companies do this? I'd imagine Google, Facebook or any other huge company would easily figure this out.
+Architecture Decision: First thing's first: HTTPS.
+Next, instead of sending JWT upon every request, you could make it a one-timed token, that is, you would have a blacklist of JWTs that have not expired yet, but were already used. 
+Please provide the design rationale of the architecture decision in light of the architecture problem.

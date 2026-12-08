@@ -1,0 +1,36 @@
+**Design Rationale**
+
+The architecture decision "Regarding user fields, you can indeed have a local cache" is a pragmatic solution to the integration problem with Fief. Here's a breakdown of the design rationale:
+
+**Problem Analysis**
+
+The problem statement highlights the need to integrate Fief with a FastAPI service, which requires handling user management, authentication, session management, JWT token lifecycle, user attributes, and user lifecycle methods. The integration should also query Fief whenever a user event is involved.
+
+**Design Considerations**
+
+1. **Scalability**: Fief is likely a centralized user management system, and querying it for every user event might be inefficient. A local cache can reduce the load on Fief and improve response times.
+2. **Data Consistency**: Fief is the single source of truth for user data, and a local cache ensures that the application always fetches the latest user information from Fief.
+3. **Performance**: By caching user fields locally, the application can quickly retrieve user data without having to query Fief for every request.
+4. **Flexibility**: The local cache can be updated periodically to ensure data freshness, and the application can still query Fief for specific events, like user registration or authentication.
+5. **Security**: The local cache can store only the necessary user fields, reducing the risk of exposing sensitive information.
+
+**Decision Justification**
+
+By having a local cache of user fields, the application can:
+
+1. Reduce the load on Fief by querying it only when necessary.
+2. Improve response times by caching user data locally.
+3. Ensure data consistency by always fetching the latest user information from Fief.
+4. Flexibly update the local cache to ensure data freshness.
+5. Minimize the exposure of sensitive information by storing only necessary user fields.
+
+**Best Practices and Architecture Patterns**
+
+1. **CQRS (Command Query Responsibility Segregation)**: Implement a separate query service to fetch user data from Fief, and use commands to update user information.
+2. **Event Sourcing**: Use Fief as an event source to trigger user events, such as registration or authentication, and update the local cache accordingly.
+3. **Service-Oriented Architecture (SOA)**: Design the integration as a service, with Fief as the user management service and the FastAPI service as the client.
+4. ** caching mechanisms**: Implement a caching mechanism, such as Redis or Memcached, to store user fields locally.
+
+In summary, the architecture decision to have a local cache of user fields is a pragmatic solution that balances scalability, data consistency, performance, flexibility, and security. By leveraging Fief's custom user fields, the application can extend user fields for its specific context, reducing the need to duplicate user data locally. [end of text]
+
+

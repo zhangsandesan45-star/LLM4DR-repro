@@ -1,0 +1,17 @@
+ Design Rationale:
+
+GetX and Shadow are two different dependency injection and state management solutions for Flutter applications. GetX is a popular library for handling reactive state and dependency injection, while Shadow is a library for building complex shadows and material design components.
+
+The problem at hand is whether it is possible to use GetX's pre-configured widget GetMaterialApp in combination with Shadow. While it is technically possible, there are some design considerations and potential complications to keep in mind.
+
+First, it is important to note that using GetX and Shadow together may add unnecessary complexity to your project. Both libraries serve distinct purposes and can add additional boilerplate code and learning curves.
+
+Second, using GetX's GetMaterialApp and Shadow may require extra configuration and setup to ensure proper integration. This could include manually managing dependencies, registering providers, and handling state changes.
+
+Given the above, the recommended architecture decision is to avoid using GetX if possible, especially for beginners. Instead, consider using a simpler state management solution, such as the built-in Provider package, which is well-suited for simpler projects and integrates more seamlessly with the Flutter framework.
+
+Furthermore, if you require complex shadows and material design components, consider using Shadow as your primary library for these features. This will help reduce the complexity and potential conflicts that may arise from using multiple libraries for overlapping functionality.
+
+By following this decision, you will simplify your project architecture, reduce potential complications, and make it easier for both yourself and future developers to understand and maintain your codebase. [end of text]
+
+

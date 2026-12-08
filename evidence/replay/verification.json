@@ -1,0 +1,33 @@
+{
+  "clean_dir": true,
+  "prepared_cases": "Prepared 24 cases.",
+  "cases_sha256": "bc9d673b0bfaf769edcd05c3a22afa29dece31434af29e481b6562bffc86f0c7",
+  "runs": [
+    {
+      "model_name": "mistral",
+      "model_sha256": "a62468bbef4a991a59c574c04f424c0c2241f33b68b5119403b86935b41977ea",
+      "case_id": "#SO 76296961",
+      "seed": 20261129,
+      "started": "2026-12-08T16:18:23.321983+08:00",
+      "finished": "2026-12-08T16:18:46.042167+08:00",
+      "returncode": 0,
+      "stdout_bytes": 2281,
+      "stdout_sha256": "b7afbde8062d3072e09028fcd8dd6782ee28cbf6aed2f26872f9df3ca1692b9f",
+      "stderr_bytes": 2485,
+      "end_marker": true
+    },
+    {
+      "model_name": "llama3",
+      "model_sha256": "8d2bf4416eb1ffa998c6453fbe70300fe3832fbd0a8c913740923c11118cb13d",
+      "case_id": "#SO 76296961",
+      "seed": 20261129,
+      "started": "2026-12-08T16:18:54.608001+08:00",
+      "finished": "2026-12-08T16:19:23.027428+08:00",
+      "returncode": 0,
+      "stdout_bytes": 3070,
+      "stdout_sha256": "e3909a1b84ddf0d7c6dbae6c0382af30699b9d6152d63d804cfb14480f7e29f8",
+      "stderr_bytes": 2721,
+      "end_marker": true
+    }
+  ]
+}

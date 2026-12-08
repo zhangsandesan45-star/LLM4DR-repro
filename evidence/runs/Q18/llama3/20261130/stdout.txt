@@ -1,0 +1,14 @@
+The architecture problem is that the default behavior of an unordered set (i.e., attachment) doesn't allow for attachments to be in a specific order, whereas sometimes this order is desirable. The architecture decision is to introduce new orderedX properties (in this case, orderedAttachment) to address this issue.
+
+The design rationale for this decision is as follows:
+
+1. **Separation of concerns**: By introducing a new property (orderedAttachment) instead of modifying the existing attachment property, we maintain the separation of concerns between the core Activity Streams (AS) vocabulary and the additional requirements of ordered attachments. This separation ensures that the AS vocabulary remains flexible and adaptable to different use cases.
+2. **Explicit ordering**: By using a new property, we make it explicit that the attachments are intended to be in a specific order. This clarity is essential, as it avoids potential misunderstandings or misinterpretations of the attachment property's original intent.
+3. **Consistency**: Introducing a new property allows for consistency in the way ordered attachments are represented. This consistency is crucial, as it enables better understanding, parsing, and processing of the data.
+4. **Flexibility**: By providing a new property for ordered attachments, we preserve the flexibility of the AS vocabulary to accommodate other potential requirements or extensions. This flexibility ensures that the vocabulary remains able to adapt to new use cases and scenarios.
+5. **Avoidance of ambiguity**: By introducing a new property, we avoid potential ambiguity or confusion that might arise from modifying the existing attachment property. This clarity helps maintain the integrity and reliability of the data.
+6. **Backward compatibility**: The introduction of a new property ensures backward compatibility with existing AS implementations, as they can continue to use the original attachment property without affecting their functionality.
+
+In summary, the architecture decision to introduce new orderedX properties, such as orderedAttachment, addresses the problem of unordered attachments by providing a clear and explicit way to represent ordered attachments. This decision ensures separation of concerns, explicit ordering, consistency, flexibility, avoidance of ambiguity, and backward compatibility. [end of text]
+
+

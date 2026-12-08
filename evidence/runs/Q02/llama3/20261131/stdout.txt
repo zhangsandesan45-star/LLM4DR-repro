@@ -1,0 +1,31 @@
+The given architecture problem is related to the need for a microservices architecture, where the existing Spring Boot app handles authentication and authorization. The goal is to create a new API Gateway service that authenticates and authorizes requests before forwarding them to the intended microservice.
+
+The architecture decision provides a step-by-step solution to achieve this. Here's the design rationale for each step:
+
+**1. Design the API Gateway**: The API Gateway is responsible for handling authentication, authorization, rate limiting, and request routing. In this case, it will handle authentication and authorization using the existing security configuration from the already built app.
+
+Rationale: By placing the authentication and authorization logic at the API Gateway, you can ensure that all incoming requests are validated before being forwarded to the intended microservice. This provides an additional layer of security and ensures that only authorized requests are processed.
+
+**2. Create a new Spring Boot app**: The new Spring Boot app will serve as the API Gateway, responsible for receiving incoming requests and forwarding them to the appropriate microservice.
+
+Rationale: Creating a new Spring Boot app for the API Gateway allows for a clean separation of concerns between the existing app and the new service. This enables each service to focus on its specific responsibilities without being affected by the other.
+
+**3. Configure the API Gateway**: Configure the routes for each microservice in the API Gateway app. Define routes like `/users` that will be forwarded to the user service. Configure authentication and authorization filters to validate incoming requests using the existing security configuration.
+
+Rationale: Configuring the API Gateway with routes and authentication filters allows for fine-grained control over which requests are forwarded to which microservices. This ensures that only authorized requests are processed by the intended microservices.
+
+**4. Implement request forwarding**: Use Spring's RestTemplate or WebClient to make HTTP requests to the microservices once the request is authenticated and authorized.
+
+Rationale: Implementing request forwarding using RestTemplate or WebClient enables the API Gateway to make requests to the microservices without having to worry about the internal implementation details of each microservice.
+
+**5. Handle responses**: Receive the response from the microservice and return it to the client. Handle any error scenarios and provide appropriate error messages.
+
+Rationale: Handling responses and error scenarios ensures that the API Gateway provides a consistent interface to the client, regardless of the responses from the microservices.
+
+Regarding the question of whether the request should go to the intended service and then to the auth service, or go to the auth service and then to the intended service, the best practice is to go to the auth service first and then to the intended service. This is because the auth service is responsible for validating the authentication and authorization of the request, and only then should the request be forwarded to the intended microservice.
+
+In terms of effectively connecting the two services, you can use a load balancer or a reverse proxy to route incoming requests to the API Gateway. The API Gateway can then forward requests to the intended microservice based on the configured routes and authentication filters.
+
+Overall, the architecture decision provides a clear and step-by-step solution to implementing an API Gateway with authentication and authorization in a microservices architecture. By breaking down the problem into smaller components and configuring each service accordingly, you can ensure that your system is secure, scalable, and maintainable. [end of text]
+
+

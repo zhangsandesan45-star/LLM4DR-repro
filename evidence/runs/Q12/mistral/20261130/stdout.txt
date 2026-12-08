@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The architecture problem at hand is about managing room inventory for a hotel system and ensuring that a room is held for a user for a specific duration of 5 minutes before allowing them to proceed with the booking process. The system needs to prevent multiple users from booking the same room during this hold period.
+
+The proposed architecture decision is to use a database to manage and store hold rows with an explicit expiry time. Here's the reasoning behind this decision:
+
+1. Consistency: By using a database to manage and store hold rows, the system ensures that the room inventory information remains consistent across all the services and components that might be interacting with it. It eliminates the need for checking and maintaining the cache and the additional complexity of implementing a locking mechanism.
+2. Scalability: A database can easily be scaled to handle the increasing number of users and rooms, ensuring that the hold functionality remains efficient and responsive even as the system grows in size.
+3. Time Management: The database can be used to store and manage the hold duration, ensuring that the system can accurately track and enforce the hold period for each user, preventing conflicts between concurrent reservation requests.
+4. Expiry Management: The use of an explicit expiry time for the hold rows allows the system to automatically clean up and release the held inventory once the hold period has expired, ensuring that the inventory information remains up-to-date and available for other users.
+5. Implementation: The implementation of this solution is relatively straightforward and can be integrated into the existing system architecture with minimal changes to the existing codebase.
+
+Overall, the use of a database to manage and store hold rows with an explicit expiry time is a pragmatic and effective solution for managing room inventory and ensuring that rooms are held for a specific duration before allowing users to proceed with the booking process. It offers a consistent, scalable, and efficient way to manage the hold functionality while ensuring data accuracy and availability. [end of text]
+
+

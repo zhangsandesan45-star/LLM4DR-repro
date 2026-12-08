@@ -1,0 +1,113 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I'm trying to implement repository layer of clean architecture based on SqlAlchemy. For now I'm trying to figure out how to work with filtering in different cases. The code:
+
+import logging
+from typing import Literal
+
+from faker import Faker
+from sqlalchemy import create_engine, ForeignKey, select, String, BinaryExpression
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, Session, selectinload
+
+engine = create_engine("sqlite:///:memory:")
+
+fake = Faker()
+logging.basicConfig()
+logger = logging.getLogger('sqlalchemy.engine')
+logger.setLevel(logging.INFO)
+
+
+ContactTypeCode = Literal["email", "phone"]
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    first_name: Mapped[str]
+    last_name: Mapped[str]
+
+    contacts: Mapped[list["Contact"]] = relationship(back_populates="user")
+
+
+class ContactType(Base):
+    __tablename__ = "contact_types"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    code: Mapped[ContactTypeCode]
+
+    contacts: Mapped[list["Contact"]] = relationship(back_populates="contact_type")
+
+
+class Contact(Base):
+    __tablename__ = "contacts"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    contact_type_id: Mapped[int] = mapped_column(ForeignKey("contact_types.id"))
+    value: Mapped[str]
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+    user: Mapped["User"] = relationship(back_populates="contacts")
+    contact_type: Mapped["ContactType"] = relationship(back_populates="contacts")
+
+
+Base.metadata.create_all(engine)
+
+
+def create_user():
+    return User(first_name=fake.first_name(), last_name=fake.last_name())
+
+
+def prepare(session):
+    # create user with contacts
+    user_w_contacts = create_user()
+
+    contact_type = ContactType(code="phone")
+
+    contacts = [
+        Contact(value=fake.phone_number(), user=user_w_contacts, contact_type=contact_type)
+        for _ in range(2)
+    ]
+    user_w_contacts.contacts = contacts
+
+    # create user without contacts
+    user_wo_contacts = create_user()
+
+    session.add_all([user_w_contacts, user_wo_contacts])
+    session.commit()
+
+
+class UsersRepository:
+    base_model = User
+
+    def __init__(self, session):
+        self._session = session
+
+    def filter(self, *whereclause: tuple[BinaryExpression]):
+        stmt = select(self.base_model).where(*whereclause)
+        users = self._session.scalars(stmt).all()
+
+        return users
+
+    # def get_users_with_contacts(self):
+    #     stmt = select(self.base_model).join(self.base_model.contacts)
+    #     users = self._session.scalars(stmt).all()
+    #
+    #     return users
+    #
+    # def get_users_with_contacts_selected(self, *whereclause: tuple[BinaryExpression]):
+    #     stmt = select(self.base_model).options(selectinload(self.base_model.contacts)).where(*whereclause)
+    #     users = self._session.scalars(stmt).all()
+    #
+    #     return users
+    #
+    # def get_users_without_contacts(self, *whereclause: tuple[BinaryExpression]):
+    #     pass
+    #
+    # another combinations of joining, options, filters, etc
+According to clean architecture should I have for every case separate list filter method? I see it convenient for maintaining and testing. Or should I develop single filter method?
+Architecture Decision: So if you want to follow Clean Architecture very strict you would create separate "filter" methods, one for each use case.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

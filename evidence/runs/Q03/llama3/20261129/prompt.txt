@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: However, in an application where the classes (models) are designed based on OOP principles such as inheritance, and some classes inherit from others, separating these classes into their relevant microservices poses a challenge.
+Architecture Decision: If you discover that you have code where, if you change code in one microservice, you also need to change code in another microservice, you need to do something about that coupling.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

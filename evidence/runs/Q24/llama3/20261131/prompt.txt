@@ -1,0 +1,8 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I've had a look around the code, README, etc and I didn't find any means of auto-discovering target databases to scrape.
+
+Most scrapers like postgres_exporter and pg_exporter support querying pg_catalog.pg_database to enumerate databases available on the postgres instance and run metrics queries on each one during a scrape.
+
+Is there a means to do any similar sort of discovery with sql_exporter or does that have to be handled by some external co-ordinating tool that watches for DB creations/drops and updates the sql_exporter configured targets?
+Architecture Decision:  users organise/generate their configuration with the desired information obtained from the configuration management systems or available APIs.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

@@ -1,0 +1,15 @@
+The problem is about organizing controller methods in a Symfony application, specifically when dealing with complex use cases that don't fit the traditional 1-entity/1-route/1-controller/1-folder paradigm. The question is: how to regroup controller methods into controller classes in such cases?
+
+The architecture decision is to use the Vertical Slice Architecture, where all files specific to a use-case (slice) are placed in a single folder. The decision is based on the following design rationale:
+
+1. **Organizing by use-case**: Instead of grouping files by technical concerns (e.g., entity, route, controller), the Vertical Slice Architecture organizes files by functional concerns (use-cases). This approach helps to better reflect the business logic of the application, making it easier to understand and maintain.
+2. **Contextualization**: Each folder (slice) contains all the files related to a specific use-case, including controllers, templates, services, and models. This contextualization helps to isolate the complexity of each use-case, making it easier to work on individual slices without worrying about the entire application.
+3. **Modularity**: The Vertical Slice Architecture promotes modularity by separating concerns into distinct folders. This modularity enables developers to work on individual slices independently, reducing the impact of changes on other parts of the application.
+4. **Improved maintainability**: By organizing files by use-case, developers can easily identify the files related to a specific feature or functionality. This reduces the time spent searching for files and improves maintainability.
+5. **Flexibility**: The Vertical Slice Architecture allows for flexibility in the organization of files. It's easy to add or remove files from a slice without affecting other parts of the application.
+
+In the context of the problem, the Vertical Slice Architecture helps to address the complexity of persisting relations between multiple entities or generating a picture with GD from the content of multiple entities. By organizing files by use-case, developers can focus on the specific requirements of each use-case, rather than worrying about the overall architecture of the application.
+
+For example, when adding a new method to a controller, the first criterion to choose the controller class would be to identify the related use-case (slice) and locate the corresponding folder. This approach ensures that the new method is properly organized and integrated into the application. [end of text]
+
+

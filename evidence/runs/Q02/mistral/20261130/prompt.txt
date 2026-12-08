@@ -1,0 +1,16 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Following a tutorial on JWT HttpOnly cookie authorization in Spring boot, I have built a simple app that registers, logs in and logs out a user. It maps only post requests to /login /signup and /logout as a result. The Spring Security configuration in the app filters all incoming requests and populate the SecurityContext with authenticated object if the token is of a valid authenticated user.
+
+Now the problem is that I want to build a separate Spring Boot app that handles other logic so that I can follow the microservice architecture paradigm. As the already built app's security config already handles the authorization in the HTTP request itself, I want to utilize this service to automatically authorize each request before it is forwarded to the next service.
+
+I read about API Gateaways and the solution makes sense but seems too abstract to me to start building an implementation. Also I have a couple of questions: should the request first go to the intended service then to the auth service and then back to the intended one OR go to the auth service and then to the intended service? Which way is best practice? How to effectively connect the two services?
+Architecture Decision: 1.Design the API Gateway: Determine the responsibilities of the API Gateway, such as authentication, authorization, rate limiting, and request routing. In your case, the API Gateway will handle authentication and authorization.
+
+2.Create a new Spring Boot app: Start by creating a new Spring Boot app that will serve as your API Gateway. This app will be responsible for receiving all incoming requests and forwarding them to the appropriate microservice.
+
+3.Configure the API Gateway: In the API Gateway app, configure the routes for each microservice. For example, you can define routes like /users that will be forwarded to the user service. You can also configure the authentication and authorization filters to validate the incoming requests using the existing security configuration from your already built app.
+
+4.Implement request forwarding: Once the request is authenticated and authorized, forward it to the intended microservice. You can use Spring's RestTemplate or WebClient to make HTTP requests to the microservices.
+
+5.Handle responses: Receive the response from the microservice and return it to the client. You can also handle any error scenarios and provide appropriate error messages.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

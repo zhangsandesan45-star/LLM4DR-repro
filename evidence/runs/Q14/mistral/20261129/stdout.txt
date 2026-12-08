@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem at hand is the resource utilization inefficiency and underutilization of the Pulumi Kubernetes Operator pod due to the "npm install" and "pulumi up" process consuming significant CPU and memory resources only when git changes occur. This results in an overprovisioning of resources for the operator pod most of the time, leading to unnecessary costs.
+
+To address this issue, the architecture decision proposed is to decouple the "npm install" and "pulumi up" functionality from the operator pod into a separate worker pod. This separation will allow the operator to assign the worker pod to a specific stack for provisioning, and once the stack is deployed, the worker pod can terminate to free up resources.
+
+The rationale behind this approach includes:
+
+1. Resource Utilization: By separating the "npm install" and "pulumi up" tasks into a dedicated worker pod, the operator can assign the worker to a specific stack for provisioning, thereby reducing the resource requirements for the operator pod itself. This results in better utilization of resources and reduced costs.
+
+2. Scalability: The proposed architecture allows for the horizontal scaling of worker pods based on the number of stacks being deployed. This scalability ensures that each stack can be provisioned with the required resources without affecting other stacks or the operator pod.
+
+3. Flexibility: Decoupling the operator from the worker pods provides flexibility in managing the deployment process. The operator can control the assignment of worker pods, ensuring optimal resource usage and efficient deployment of stacks.
+
+4. Cost Savings: By only provisioning worker pods when needed and terminating them once the stack is deployed, this architecture decision can help save costs by reducing the overall resource requirements for the Pulumi Kubernetes Operator setup.
+
+5. Improved Resiliency: The separation of the installation and up tasks from the operator pod can also add resiliency to the system. If any issues arise with the worker pod during the provisioning process, the operator can simply assign a new worker pod to complete the task, reducing downtime and ensuring high availability.
+
+Overall, the proposed architecture decision enables a more efficient, scalable, and cost-effective approach to managing Pulumi stacks using the Pulumi Kubernetes Operator. By separating the operator from the worker pods, the system can better utilize resources, improve flexibility, and provide a more resilient deployment process. [end of text]
+
+

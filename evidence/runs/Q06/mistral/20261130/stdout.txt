@@ -1,0 +1,17 @@
+ Design Rationale:
+
+The architecture problem at hand is the long running deployment times for certain infrastructure components such as SQL Managed Instances, Application Gateway, and App Service Environments, which can cause delays and potential issues when deploying larger infrastructure changes.
+
+The architecture decision recommends leveraging Bicep's dependency graph to segregate these long-running tasks into a separate pipeline stage. The rationale behind this decision is as follows:
+
+1. Improve deployment efficiency: By separating the deployment of long-running tasks from the application-centric components, the deployment process becomes more efficient. The application-centric components can continue to be deployed using a separate pipeline, while the infrastructure fundamentals are deployed in a separate stage with more control over when they run.
+
+2. Enable better control: Separating the long-running tasks into a separate pipeline stage allows for better control over when these tasks are run. This can be especially important in environments where these tasks can impact other services or cause disruptions. By scheduling these tasks outside of regular deployment cycles, organizations can minimize potential downtime and ensure that infrastructure changes are deployed in a more controlled and predictable manner.
+
+3. Improve deployment reliability: Long-running tasks can introduce additional risk into the deployment process, as they can potentially fail partway through, causing delays or requiring manual intervention to complete. By separating these tasks into a dedicated pipeline stage, organizations can implement additional monitoring and error handling to ensure that these tasks complete successfully and without causing disruptions to other services.
+
+4. Improve deployment flexibility: Separating long-running tasks into a separate pipeline stage also provides greater flexibility in how these tasks are deployed. For example, organizations can choose to run these tasks outside of regular deployment cycles, or schedule them to run during off-hours to minimize impact on other services. This can help to reduce the potential for conflicts or disruptions caused by these long-running tasks.
+
+In summary, the decision to leverage Bicep's dependency graph to segregate long-running tasks into a separate pipeline stage is a best practice approach to improve deployment efficiency, enable better control, improve deployment reliability, and improve deployment flexibility in ARM or Bicep. It allows organizations to manage the deployment of infrastructure fundamentals in a more efficient and controlled manner, while ensuring that application-centric components continue to be deployed using a separate pipeline. [end of text]
+
+

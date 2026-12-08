@@ -1,0 +1,13 @@
+ The design rationale behind using the "orderedAttachment" property as an solution to the problem of wanting to have attachments in a certain order in ActivityStreams architecture is as follows:
+
+The ActivityStreams data model is based on JSON-LD, which uses sets by default. When it comes to attachments, they are represented as a set, with each attachment being an individual object in the set. However, there are scenarios where we want to have attachments in a specific order, such as when attaching images to a status update and wanting them to be displayed in the order they were added.
+
+To address this problem, an extension called "orderedAttachment" was introduced. This extension allows us to represent attachments in an ordered list using the "@container" property with the value "@list". By using the "orderedAttachment" property and representing attachments as an ordered list, we can maintain the order of attachments while still being able to use the standard ActivityStreams data model.
+
+The decision to use "orderedAttachment" instead of changing the core data model of ActivityStreams was made because it allows for backward compatibility, as it's an optional extension. It also allows for flexibility, as it doesn't force all implementations to support ordered attachments, but only those that choose to do so. Additionally, it's a non-disruptive solution, as it doesn't require changes to existing code or data structures.
+
+Furthermore, using "orderedAttachment" ensures that the order of attachments is preserved, even when the data is serialized or deserialized, which is essential in many use cases. This extension also makes it easier for developers to understand the order of attachments, as it's explicitly stated in the data, making the data more self-descriptive.
+
+In conclusion, the decision to use "orderedAttachment" as a solution to the problem of wanting to have attachments in a certain order in the ActivityStreams architecture was made to ensure order preservation, provide flexibility, maintain backward compatibility, and make the data more self-descriptive. [end of text]
+
+

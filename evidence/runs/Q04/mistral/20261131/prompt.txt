@@ -1,0 +1,8 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I'm developing a microservices-based system where one of the microservices is a scheduler responsible for handling a large number of dynamic jobs. These jobs are created, modified, and deleted during runtime via the microservice's API.
+
+My plan is to use Kubernetes CronJobs to manage these jobs. However, I'm concerned about the scalability and performance implications of potentially dealing with thousands of dynamically created CronJobs.
+
+Is using Kubernetes CronJobs a recommended approach for efficiently managing a large number of dynamic jobs within a microservices architecture? If not, what alternative strategies or best practices should I consider for this use case? Any insights or recommendations from the community would be greatly appreciated.
+Architecture Decision: The alternative is to embed this scheduling logic into the app itself, by using some scheduled services (lots of libs have this, depends on your tech stack). 
+Please provide the design rationale of the architecture decision in light of the architecture problem.

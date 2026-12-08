@@ -1,0 +1,17 @@
+The given architecture problem highlights the challenge of placing classes that implement the strategy pattern in a three-layer architecture, specifically in a situation where the strategy implementation involves business logic that requires access to different services, which can lead to circular dependencies.
+
+The proposed architecture decision is to create a new layer called "Common" and place all the classes that may be required by different services in this layer. Here's the design rationale behind this decision:
+
+1. **Decoupling**: The Common layer acts as a bridge between the Services layer and other layers, allowing for loose coupling between the components. By placing the strategy classes in the Common layer, you can reduce the dependency between the Services layer and other layers, making it easier to maintain and modify the codebase.
+
+2. **Reusability**: The Common layer can be designed to be reusable across the different services, allowing you to share common functionality without duplicating code. This can lead to a more maintainable and scalable architecture.
+
+3. **Single Responsibility Principle (SRP)**: The Common layer can be designed to have a single responsibility, which is to provide common functionality that can be used by different services. This aligns with the SRP principle, which states that a class should have only one reason to change.
+
+4. **Avoiding Circular Dependencies**: By placing the strategy classes in the Common layer, you can avoid circular dependencies between the Services layer and other layers. This makes it easier to maintain and modify the codebase, as you don't have to worry about the complex dependency relationships between the components.
+
+5. **Improved Modularity**: The Common layer can be designed to be a separate module that can be easily reused in other parts of the application. This can improve the modularity of the architecture, making it easier to maintain and extend the codebase.
+
+In summary, the proposed architecture decision to create a Common layer for the strategy pattern implementation addresses the challenges of circular dependencies, decoupling, reusability, single responsibility principle, and improved modularity in the three-layer architecture. [end of text]
+
+

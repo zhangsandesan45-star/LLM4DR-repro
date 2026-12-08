@@ -1,1 +1,4 @@
 * -text
+# Keep native byte-for-byte evidence while allowing GitHub's text view.
+evidence/**/stdout.txt diff
+evidence/**/stderr.txt diff

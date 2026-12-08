@@ -1,0 +1,17 @@
+ The architecture problem presented involves the need to build a separate Spring Boot app for handling other logic while utilizing the existing security configuration for authorization. In order to follow the microservice architecture paradigm and centralize the authentication and authorization process, an API Gateway can be implemented.
+
+The architecture decision outlines the following steps:
+
+1. Design the API Gateway: The API Gateway will serve as the entry point for all incoming requests, handle authentication and authorization, and forward the requests to the appropriate microservice.
+
+2. Create a new Spring Boot app: A new Spring Boot app will be created and configured as the API Gateway. This app will be responsible for receiving incoming requests, validating them with the existing security configuration, and forwarding them to the intended microservice.
+
+3. Configure the API Gateway: Routes for each microservice will be defined, and authentication and authorization filters will be configured in the API Gateway. When a request is received, it will first be authenticated and authorized by the API Gateway before being forwarded to the intended microservice.
+
+4. Implement request forwarding: Once the request is authenticated and authorized, it will be forwarded to the intended microservice using RestTemplate or WebClient. This allows the API Gateway to act as a middleman between the client and the microservices.
+
+5. Handle responses: The API Gateway will receive the response from the microservice and return it to the client. In case of any errors, appropriate error messages will be returned.
+
+The architecture decision addresses the problem by centralizing the authentication and authorization process in the API Gateway, allowing for easier implementation and maintenance of microservices. The request can be forwarded to the auth service and then to the intended service or vice versa, as long as the authentication and authorization are properly handled at the API Gateway. Effective connection between the two services can be achieved through the use of REST or messaging protocols, such as HTTP or AMQP. [end of text]
+
+

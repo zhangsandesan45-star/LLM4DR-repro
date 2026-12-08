@@ -1,0 +1,59 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: problem: sometimes you want to have attachments in a certain order, but attachment is an unordered set by default
+Architecture Decision: Use new orderedX properties。
+or example, given the following:
+
+{
+  "@context": [
+    "https://www.w3.org/ns/activitystreams",
+    {
+      "orderedAttachment": {
+        "@id": "as:attachment",
+        "@type": "@id",
+        "@container": "@list"
+       }
+    }
+  ],
+  "orderedAttachment": ["one", "two"],
+  "attachment": ["one", "two"]
+}
+It expands into the following:
+
+[
+  {
+    "https://www.w3.org/ns/activitystreams#attachment": [
+      {
+        "@id": "one"
+      },
+      {
+        "@id": "two"
+      },
+      {
+        "@list": [
+          {
+            "@id": "one"
+          },
+          {
+            "@id": "two"
+          }
+        ]
+      }
+    ]
+  }
+]
+Compacting against only AS2 without the orderedAttachment extension results in this:
+
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "attachment": [
+    "one",
+    "two",
+    {
+      "@list": [
+        "one",
+        "two"
+      ]
+    }
+  ]
+}
+Please provide the design rationale of the architecture decision in light of the architecture problem.

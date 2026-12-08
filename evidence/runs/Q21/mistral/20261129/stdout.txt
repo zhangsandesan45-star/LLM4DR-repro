@@ -1,0 +1,11 @@
+ Design Rationale:
+
+The architecture decision to have a local cache of user fields from Fief aligns well with the problem statement as it addresses the need to integrate user management, authentication, and session management with the FastAPI service, while also considering best practices and architecture patterns.
+
+The decision to extend users fields for the context of your application using Fief's user-fields capability is a good choice. This approach allows you to keep the essential user information synchronized between Fief and your FastAPI service, while also enabling you to extend the users' data to fit the specific needs of your application. By only caching the local copy of the user object with extended fields, you minimize the need to frequently fetch and sync the data from Fief, which in turn reduces the potential for data inconsistencies and network latency. This approach also ensures that your application has quick access to the user data it requires, improving overall performance.
+
+Additionally, this architecture decision follows the principles of separating concerns and decoupling the user management and authentication functionality from the core business logic of your FastAPI service. This separation ensures that your service remains focused on its primary responsibilities, while Fief handles the user-related tasks.
+
+By implementing this architecture decision, you create a more scalable and maintainable solution, as your FastAPI service will no longer be responsible for managing user data and authentication, which can be a complex and time-consuming task. Instead, it can focus on providing the desired functionality to its users, while Fief handles the underlying user management and authentication needs. This separation also allows both systems to be updated and scaled independently, making the overall system more robust and adaptable to changing requirements. [end of text]
+
+

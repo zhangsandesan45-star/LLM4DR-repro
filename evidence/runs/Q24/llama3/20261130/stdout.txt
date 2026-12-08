@@ -1,0 +1,12 @@
+The architecture problem highlights the need for auto-discovery of target databases in sql_exporter, similar to how other scrapers like postgres_exporter and pg_exporter can enumerate databases available on a PostgreSQL instance. The problem is that sql_exporter does not provide a built-in mechanism for auto-discovery, and users are left to handle this manually or through an external coordinating tool.
+
+The architecture decision states that users should organize/generate their configuration with the desired information obtained from configuration management systems or available APIs. This decision can be justified in the following ways:
+
+1. **Flexibility and Customizability**: By not providing a built-in auto-discovery mechanism, sql_exporter allows users to tailor their configuration to their specific needs. This flexibility is beneficial when dealing with complex or custom environments where a one-size-fits-all solution may not be suitable.
+2. **Scalability and Extensibility**: By requiring users to manage their configuration manually or through external tools, sql_exporter can be easily integrated with a wide range of systems and tools. This approach allows users to leverage their existing infrastructure and toolchains, rather than relying on a specific built-in mechanism.
+3. **Reduced Complexity**: Providing a built-in auto-discovery mechanism would add complexity to the sql_exporter codebase. By requiring users to manage their configuration manually, the sql_exporter team can focus on other aspects of the tool, such as performance, security, and feature development.
+4. **User Control and Ownership**: By giving users control over their configuration, sql_exporter acknowledges that users have different requirements and constraints. This approach allows users to take ownership of their configuration and make changes as needed, rather than relying on a centralized authority.
+
+In light of the architecture problem, the architecture decision can be seen as a deliberate choice to prioritize flexibility, scalability, and user control over simplicity and convenience. While auto-discovery might be a convenient feature, it may not be necessary or beneficial in certain scenarios. By providing users with the flexibility to manage their configuration manually, sql_exporter can cater to a wider range of use cases and user needs. [end of text]
+
+

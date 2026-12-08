@@ -1,0 +1,19 @@
+The architecture problem highlights the absence of a policy initiative in Azure's Enterprise-Scale (ALZ) that denies or audits resources without encryption using a customer-managed key (CMK). This lack of recommendation raises concerns about the scope of resource encryption.
+
+The architecture decision suggests that it's best practice to have control over the key lifecycle, which can only be achieved by using CMK to encrypt the Data Encryption Key (DEK). Here's the design rationale for this decision:
+
+**Rationale:**
+
+1. **Key control and ownership**: By using CMK to encrypt the DEK, organizations can maintain ownership and control over their encryption keys. This ensures that they have visibility and auditing capabilities for all encryption operations, which is essential for compliance and security purposes.
+2. **Deterrent to unauthorized access**: When a CMK is used to encrypt resources, it acts as a deterrent to unauthorized access. Without a CMK, an attacker might gain access to the encrypted resources, but without the corresponding decryption key, they would be unable to access the data.
+3. **Security and compliance**: Using CMKs to encrypt resources helps organizations meet regulatory and compliance requirements, such as GDPR, HIPAA, and PCI-DSS, which emphasize the importance of data encryption and key management.
+4. **Flexibility and scalability**: By using CMKs, organizations can encrypt resources at scale, without being limited by the availability of Azure-managed keys. This flexibility is particularly important in environments with a large number of resources or rapidly changing workloads.
+5. **Avoiding vendor lock-in**: By maintaining control over their encryption keys, organizations avoid vendor lock-in and can switch to other cloud providers or on-premises solutions if needed.
+
+In light of the architecture problem, the architecture decision to use CMKs to encrypt resources is justified. It provides a best practice approach to ensuring data security and compliance, while also giving organizations control over their encryption keys and preventing unauthorized access.
+
+**Recommendation:**
+
+To address the architecture problem, Azure's Enterprise-Scale (ALZ) policy initiatives should be updated to include recommendations for using CMKs to encrypt resources, particularly for resources that are not already encrypted. This would provide a consistent approach to data encryption and key management across the organization, ensuring that data is protected and compliant with regulatory requirements. [end of text]
+
+

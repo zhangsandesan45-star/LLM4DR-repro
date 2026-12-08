@@ -1,0 +1,14 @@
+The architecture problem is to describe best practices for configuration-based ID assignment by building out example FHIR resources. The architecture decision is to create an example resource to hold a list of IDs, specifically a Group resource with a valueCodeableConcept in the characteristic field to store IDs as text and use the quantity field to store an offset to the next ID to use.
+
+The design rationale behind this decision is as follows:
+
+1. **Simplicity**: Using a Group resource with a characteristic field to store IDs as text is a simple and straightforward approach. It leverages existing FHIR resources and fields without requiring the creation of a new custom resource.
+2. **Reusability**: The Group resource is a reusable concept in FHIR, and using it to store IDs as text takes advantage of its existing structure and functionality. This approach can be applied to multiple contexts and use cases.
+3. **Flexibility**: By using a valueCodeableConcept to store IDs as text, the system can accommodate various ID formats and data types. This flexibility is essential when dealing with configuration-based IDs, which may vary between different systems and use cases.
+4. **Efficient use of resources**: The quantity field is used to store an offset to the next ID to use, which allows for efficient management of the ID assignment process. This approach avoids the need for a separate resource or table to store ID metadata, reducing the overall complexity and overhead of the system.
+5. **Compliance with FHIR**: The use of a Group resource and its characteristic field adheres to the FHIR standard, ensuring that the solution is compatible with other FHIR-enabled systems and tools.
+6. **Scalability**: The proposed approach is scalable, as it allows for the easy addition of new IDs and the management of large numbers of IDs without requiring significant changes to the underlying architecture.
+
+In summary, the architecture decision to use a Group resource with a valueCodeableConcept in the characteristic field to store IDs as text and use the quantity field to store an offset to the next ID to use is a well-reasoned choice that balances simplicity, reusability, flexibility, efficient use of resources, compliance with FHIR, and scalability. [end of text]
+
+

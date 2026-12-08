@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The architecture problem revolves around the challenge of managing long-running tasks in Azure Resource Manager (ARM) or Bicep templates. These tasks, such as deploying SQL Managed Instances, Application Gateway, and App Service Environments, can take several hours to complete and can significantly impact the overall deployment time.
+
+One approach to addressing this issue is to separate the deployment of these infrastructure pieces from the application-centric components using different DevOps pipelines. This strategy ensures that application deployments are not held up due to the long-running infrastructure tasks.
+
+The architecture decision is based on the best practice of utilizing Bicep's dependency graph to manage the deployment order of resources. Given the long-running nature and impact on the overall deployment of the infrastructure services you mentioned, it is recommended to put them in a separate pipeline stage. This approach allows for more control over when these infrastructure pieces are deployed, minimizing the impact on application-centric deployments.
+
+By separating the infrastructure deployments, you also enable more granular control over the deployment process for these services, such as implementing additional validation checks or conditionality based on other factors.
+
+Additionally, it's essential to note that, as of now, Bicep does not have a built-in "don't wait for result" option when a template is submitted. Separating the deployment process into different pipelines provides an effective workaround for managing long-running tasks.
+
+In summary, the architecture decision aims to minimize the impact of long-running infrastructure tasks on application deployments and provide more control over the deployment process for these infrastructure pieces by utilizing Bicep's dependency graph and separating them into a different pipeline stage. [end of text]
+
+

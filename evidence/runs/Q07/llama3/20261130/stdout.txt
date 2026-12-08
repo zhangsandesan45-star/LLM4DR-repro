@@ -1,0 +1,18 @@
+The architecture decision suggests creating separate "filter" methods for each use case, adhering to the Clean Architecture principles. Here's the design rationale:
+
+1. **Separation of Concerns (SoC)**: Each "filter" method serves a specific purpose and is responsible for handling a particular filtering scenario. This separation of concerns helps maintain a clear and organized codebase.
+2. **Domain-driven Design (DDD)**: In Clean Architecture, the repository layer is responsible for interacting with the data storage, whereas the business logic resides in the application layer. By having separate "filter" methods, you're encapsulating the business logic within the repository, making it easier to reason about the domain-specific filtering requirements.
+3. **Testability**: With separate "filter" methods, you can write targeted unit tests for each filtering scenario, ensuring that each method behaves as expected. This testability is essential in Clean Architecture, as it allows you to verify the correctness of each component independently.
+4. **Flexibility and Reusability**: By having multiple "filter" methods, you can adapt to changing requirements or new filtering scenarios without affecting the existing codebase. This flexibility is crucial in Clean Architecture, as it enables you to make changes without polluting the underlying infrastructure (the repository layer).
+5. **Avoiding Over-Engineering**: Creating a single, generic "filter" method might seem appealing, but it can lead to over-engineering and increased complexity. By breaking down filtering into separate methods, you avoid unnecessary complexity and keep each method focused on its specific responsibilities.
+
+In contrast, having a single "filter" method might lead to:
+
+* Increased complexity and difficulty in understanding the filtering logic
+* Difficulty in testing and verifying the correctness of the filtering scenarios
+* Reduced flexibility and reusability in adapting to changing requirements
+* Over-engineering and unnecessary complexity in the repository layer
+
+By following this architecture decision, you're ensuring that your codebase remains maintainable, scalable, and adheres to the principles of Clean Architecture. [end of text]
+
+

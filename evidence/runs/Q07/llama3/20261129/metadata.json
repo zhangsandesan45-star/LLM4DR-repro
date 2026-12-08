@@ -1,0 +1,54 @@
+{
+  "case_id": "#SO 77542899",
+  "model_sha256": "8d2bf4416eb1ffa998c6453fbe70300fe3832fbd0a8c913740923c11118cb13d",
+  "started": "2026-11-30T09:01:04.319064+08:00",
+  "finished": "2026-11-30T09:01:14.485716+08:00",
+  "returncode": 0,
+  "model": "llama3",
+  "seed": 20261129,
+  "runtime_arguments": [
+    "-dev",
+    "Vulkan1",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-n",
+    "1024",
+    "--temp",
+    "0.7",
+    "--seed",
+    "20261129",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0",
+    "--repeat-penalty",
+    "1",
+    "-st",
+    "--no-display-prompt",
+    "--simple-io",
+    "-sys",
+    "",
+    "--no-escape",
+    "-p"
+  ],
+  "source_record": "frozen_evidence/logs/smoke-llama3-20261130-090104-318557",
+  "source_metadata_sha256": "84fd8c971538d3c4560db1a530b30cc29e99d787abafe0338c98226e1fd14a8c",
+  "files": {
+    "prompt.txt": {
+      "bytes": 3852,
+      "sha256": "0c3f789006bab4fc5c624200c244a2716a006532a4a32849ba62e759d180e046"
+    },
+    "stdout.txt": {
+      "bytes": 1915,
+      "sha256": "ac7a5f871bf97cf5dcaf1317649b254c1ecbb785147dddd93f89ac06a18b686c"
+    },
+    "stderr.txt": {
+      "bytes": 2721,
+      "sha256": "ded79a6fd39b929fa8a63e4e2474fcb2430b9e706621b325250f356669b2fe53"
+    }
+  }
+}

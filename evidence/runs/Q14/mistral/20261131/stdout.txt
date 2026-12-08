@@ -1,0 +1,17 @@
+ Design Rationale:
+
+The architecture problem presented is the inefficient use of resources in the Pulumi Kubernetes Operator when there are no Git changes, leading to underutilized CPU and memory resources and unnecessary costs. The proposed architecture decision is to decouple the "npm install" and "pulumi up" functionality from the operator pod into a separate worker pod.
+
+The design rationale behind this decision is rooted in the following considerations:
+
+1. Resource Utilization: By separating the resource-intensive tasks of "npm install" and "pulumi up" from the operator pod, we can optimize resource usage. The operator pod will only consume the required resources to manage and monitor the stacks, while the worker pods will handle the resource-intensive tasks on a per-stack basis. This approach ensures that resources are allocated efficiently and are only consumed when necessary.
+
+2. Cost Optimization: The proposed architecture decision can lead to significant cost savings. With the worker pods, you only pay for the resources consumed when a stack is being provisioned or updated. When there are no Git changes, no worker pods are needed, and no resources are consumed, reducing unnecessary costs.
+
+3. Scalability: Decoupling the functionality of the operator and worker pods allows for better scalability. You can easily add or remove worker pods based on the number of stacks that need to be provisioned or updated at any given time. This approach ensures that you always have the right number of resources available to handle the workload.
+
+4. Flexibility: The proposed architecture decision also provides more flexibility. For example, you can configure the operator to automatically assign worker pods to stacks based on available resources or prioritize stacks based on business needs. Additionally, you can configure the worker pods to use different resource classes or node labels depending on the specific requirements of each stack.
+
+Overall, the architecture decision to decouple the "npm install" and "pulumi up" functionality from the operator pod into a separate worker pod is a sound one, as it addresses the inefficient use of resources and unnecessary costs in the Pulumi Kubernetes Operator. This design approach provides better resource utilization, cost optimization, scalability, and flexibility. [end of text]
+
+

@@ -1,0 +1,13 @@
+Based on the architecture problem and decision, here's a possible design rationale:
+
+The architecture problem asks for best practices for configuration-based ID assignment by building out example FHIR resources. One possible approach is to create a separate resource to store the IDs. However, the architecture decision suggests using a Group resource with a valueCodeableConcept in the characteristic field to store the IDs. This decision may seem counterintuitive at first, but there are several reasons why it might be a suitable solution:
+
+1. **Efficient use of resources**: By using an existing resource type like Group, the system can take advantage of the existing infrastructure and reduce the overhead of creating a new resource type. This approach allows for more efficient use of resources, especially in a scenario where the number of IDs to be stored is relatively small.
+2. **Simplified data model**: Using a Group resource simplifies the data model by avoiding the need to create a new resource type and its accompanying infrastructure. This simplification can make the system easier to understand and maintain.
+3. **Flexibility**: By using a valueCodeableConcept in the characteristic field, the system can store not only IDs but also other types of configuration settings. This flexibility allows for a more general-purpose solution that can be used in a variety of scenarios.
+4. **Offset mechanism**: The decision to use the quantity field to store an offset to the next ID to use provides a mechanism for efficiently generating new IDs. This approach allows for a compact representation of the IDs and enables the system to quickly generate new IDs without having to retrieve the entire list of IDs.
+5. **Avoidance of unnecessary complexity**: By avoiding the need to create a new resource type, the system can avoid introducing unnecessary complexity. This simplicity can make the system easier to understand, maintain, and extend.
+
+In summary, the architecture decision to use a Group resource with a valueCodeableConcept in the characteristic field to store IDs is a pragmatic solution that balances simplicity, efficiency, and flexibility. It avoids unnecessary complexity, takes advantage of existing infrastructure, and provides a mechanism for efficiently generating new IDs. [end of text]
+
+

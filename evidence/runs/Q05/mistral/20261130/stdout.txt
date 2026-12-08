@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem at hand is the potential duplication and unnecessary resource utilization that may occur when multiple instances of the Microservice attempt to process the same intent record from the outbox table. This issue arises due to the polling mechanism each instance employs to fetch intents and send them to the messaging system.
+
+The proposed architecture decision is to have a single instance of the outbox processor, either as a separate service or an infrastructural component integrated into one of the Microservice instances.
+
+The rationale behind this decision is as follows:
+
+1. Consistency and Avoiding Duplicates: Having a single instance of the outbox processor ensures that only one instance processes and sends the intent record to the messaging system, preventing duplication and unnecessary resource usage.
+
+2. Reducing Complexity: By having a single instance, we simplify the architecture as there is no need to manage multiple instances of the outbox processor or deal with potential conflicts that may occur when multiple instances attempt to process the same records.
+
+3. Scalability: Although having a single instance might initially seem limiting, we can make it horizontally scalable by using appropriate infrastructure and tools like Kubernetes, which will allow us to scale the outbox processor instance as needed to handle the increased load.
+
+4. Centralized Control: Centralizing the outbox processing in a single instance enables easier monitoring, debugging, and management of this functionality, ensuring that any issues are addressed efficiently and effectively.
+
+5. Improved Performance: With a single instance handling the outbox processing, we can potentially improve the overall performance of the system, as there is no need for each Microservice instance to perform this task and incur the associated overhead.
+
+In summary, the proposed architecture decision of having a single instance of the outbox processor addresses the potential duplicate processing and unnecessary resource utilization issues, simplifies the architecture, allows for scalability, centralizes control, and can potentially improve overall system performance. [end of text]
+
+

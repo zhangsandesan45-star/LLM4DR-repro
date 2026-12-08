@@ -1,0 +1,10 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: We are currently developing a set of Bicep libraries as part of our infrastructure as code overally strategy and while deployments that take a few minutes to run are no issue we have to consider a slightly different approach to long running tasks.
+
+Take, for example, SQL Managed Instance which can take 6+ hours to deploy into a virtual network. Application Gateway which can take a couple of hours and App Service Environment that can take 4+ hours. Is there a recommended approach to segragate these long running tasks in ARM or Bicep? Does Bicep have a "don't wait for result" option when a template is submitted?
+
+One appraoch that we had considered is deploying the large infrastructure pieces in a DevOps pipeline that is only run when we need to make a change to the architecture and the application centric (App Services, App Config, DBs etc) are ran via a different DevOps pipeline.
+
+I can't see any guidance on the Microsoft docs (ARM or Bicep) website so would appreciate some input.
+Architecture Decision: The best practice with Bicep is to leverage it's dependency graph.Given the services you talk about, I'd consider them infrastructure fundamentals and would put them in another pipeline stage that would have more conditionality around when it ran.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

@@ -1,0 +1,18 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Our backend follows a three-layer architecture:
+
+- Presentation: This layer contains the endpoints.
+- Services: Here, we implement the business logic.
+- Data: This layer includes the Data Access Objects (DAOs) 
+    responsible for communicating with the database.
+In addition to this structure, we have some folders:
+
+- Models: This folder contains interfaces that represent our business objects.
+- Utils: Here, we manage logic that is not directly related to 
+    the business domain, such as handling dates, strings, and numbers.
+Now, regarding the placement of classes that implement the strategy pattern in this architecture:
+
+Considering that the implementation of the strategies involves business logic that may require access to different services, it can be challenging to avoid circular dependencies
+
+Architecture Decision: It is possible to create a layer which can be called as Common and put all classes that may be required by different services.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

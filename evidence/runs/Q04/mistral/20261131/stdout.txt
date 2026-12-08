@@ -1,0 +1,16 @@
+ Design Rationale:
+
+Given the architecture problem of managing a large number of dynamic jobs in a microservices-based system with concerns about scalability and performance implications of potentially dealing with thousands of CronJobs in Kubernetes, the alternative architecture decision of embedding scheduling logic into the app itself using scheduled services is a reasonable approach.
+
+The rationale behind this decision is as follows:
+
+1. Simplification of Kubernetes Management: Managing thousands of CronJobs in Kubernetes could lead to increased complexity in managing and maintaining the cluster, including resource allocation, scaling, and monitoring. By embedding scheduling logic into the app itself, the need for managing CronJobs in Kubernetes is eliminated.
+2. Improved Scalability: Embedding scheduling logic into the app itself can provide better scalability for handling a large number of dynamic jobs. The app can be designed to horizontally scale as the number of jobs increases, ensuring that the scheduling service can handle the increased load.
+3. Enhanced Performance: By embedding the scheduling logic into the app itself, the scheduling decisions can be made faster, as the app has direct access to the job data and can make scheduling decisions without the overhead of communicating with Kubernetes.
+4. Flexibility: Embedding scheduling logic into the app itself provides more flexibility in terms of custom scheduling policies, as the app can be designed to implement scheduling policies that best suit the specific use case, rather than being limited to the scheduling capabilities of Kubernetes CronJobs.
+5. Reduced Resource Usage: Embedding scheduling logic into the app itself can lead to reduced resource usage in the cluster, as there is no need to allocate resources for managing and running the CronJobs in Kubernetes.
+6. Improved Security: By keeping the scheduling logic within the app itself, security can be improved, as there is no need to expose the Kubernetes API or other external interfaces for job creation, modification, and deletion.
+
+It is important to note that the specific implementation of embedding scheduling logic into the app itself will depend on the technology stack being used. There are several libraries and frameworks available for handling scheduled tasks in different technologies, such as Quartz in Java, Celery in Python, and so on. It is recommended to evaluate these options and choose the one that best fits the specific use case and technology stack. [end of text]
+
+

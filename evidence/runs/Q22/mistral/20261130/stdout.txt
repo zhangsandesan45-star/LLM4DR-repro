@@ -1,0 +1,13 @@
+ Design Rationale:
+
+The architecture problem at hand is the inability to display place names on top of data layers in most Python-based geospatial visualization libraries. This is important for maintaining geospatial context, as place names provide essential information about the location of features on the map.
+
+The proposed architecture decision involves using Mapbox/Maplibre's "custom style layer" and implementing it with Deck.gl's MapboxOverlay. Mapbox/Maplibre's custom style layer allows users to write WebGL code that gets added to the same context as Maplibre. Deck.gl, a powerful data visualization library, implements this functionality through MapboxOverlay, enabling users to render some deck layers in the same context as Maplibre.
+
+The rationale behind this decision is that by combining the capabilities of Mapbox/Maplibre and Deck.gl, users can benefit from the strengths of both libraries. Mapbox/Maplibre provides the base map and essential geospatial context, while Deck.gl enables users to add custom data layers with advanced visualization capabilities. By rendering custom data layers using the custom style layer and MapboxOverlay, users can ensure that place names and other essential map features are displayed on top of the data layers, thereby preserving the necessary geospatial context.
+
+Moreover, this approach offers flexibility and extensibility. Users can leverage Mapbox/Maplibre's comprehensive collection of mapping features and styles, while utilizing Deck.gl to customize data visualization and add interactivity to their maps. This balance between pre-built functionality and customization is essential for addressing the requirements of various use cases in the geospatial domain.
+
+In summary, the architecture decision to use Mapbox/Maplibre's custom style layer and Deck.gl's MapboxOverlay addresses the initial architecture problem by enabling users to interleave place names and data layers in Python-based geospatial visualizations. This solution strikes a balance between providing essential geospatial context and offering advanced visualization capabilities, ultimately enhancing the overall user experience. [end of text]
+
+

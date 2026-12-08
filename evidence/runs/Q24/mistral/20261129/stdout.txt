@@ -1,0 +1,13 @@
+ The architecture problem states that there is no mechanism for auto-discovering target databases in sql_exporter, unlike other scrapers such as postgres_exporter and pg_exporter. The desired solution would be to have sql_exporter query pg_catalog.pg_database to enumerate databases and run metrics queries on each one during a scrape.
+
+However, the architecture decision suggests that users should organize and generate their configuration with the desired information obtained from configuration management systems or available APIs. This decision was likely made due to the following reasons:
+
+1. Flexibility and Centralization: The architecture decision allows for flexibility in managing and configuring sql_exporter targets centrally. It eliminates the need for a separate tool to handle database creations, drops, and updates, reducing complexity and making it easier to manage.
+2. Scalability: Centralizing the configuration management allows for easier scaling of the system as more databases are added or removed. It also allows for consistent configuration across multiple instances of sql_exporter.
+3. Security: Centralizing the configuration management can help improve security by reducing the number of places where sensitive information such as database credentials needs to be stored and managed.
+4. Consistency: Having a centralized configuration management system ensures that all instances of sql_exporter are configured consistently, reducing the chances of errors or inconsistencies in the scraping process.
+5. Automation: Centralized configuration management can be automated, reducing the need for manual intervention to update sql_exporter targets and improving overall system reliability.
+
+In summary, the architecture decision was made to provide a more flexible, scalable, secure, and consistent solution for managing sql_exporter targets, while also reducing the need for manual intervention and improving overall system reliability. [end of text]
+
+

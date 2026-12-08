@@ -1,0 +1,18 @@
+Here's a breakdown of the architecture decision and its rationale in light of the architecture problem:
+
+**Problem:** The Pulumi Kubernetes Operator is consuming excessive CPU and memory resources when running npm install and Pulumi code for multiple stacks, resulting in wasted resources and costs.
+
+**Decision:** Decouple the "npm install" and "pulumi up" functionality into a worker pod, allowing the operator pod to focus on assigning and managing the worker pod for each stack individually.
+
+**Rationale:**
+
+1. **Efficient Resource Utilization:** By decoupling the "npm install" and "pulumi up" functionality, the operator pod can focus on managing the worker pods, rather than wasting resources on unnecessary computations. This ensures that the operator pod remains lightweight and efficient, reducing the likelihood of OOM kills.
+2. **Scalability:** With multiple worker pods, each responsible for a specific stack, the system can scale horizontally to accommodate multiple stacks without affecting the operator pod's performance. This allows for more efficient use of resources and better handling of increased workload.
+3. **Flexibility:** Decoupling the functionality enables the operator pod to focus on high-level tasks, such as managing worker pods and assigning tasks to them. This makes it easier to add or remove worker pods as needed, without affecting the operator pod's functionality.
+4. **Improved Resource Allocation:** With worker pods dedicated to specific stacks, resources can be allocated more efficiently. The operator pod can allocate resources to each worker pod based on the stack's requirements, ensuring that resources are utilized effectively.
+5. **Reduced Costs:** By optimizing resource utilization and scalability, the solution reduces the likelihood of excessive resource consumption, leading to cost savings.
+6. **Improved Operator Pod Focus:** By offloading the "npm install" and "pulumi up" functionality, the operator pod can focus on its primary responsibilities, such as managing and orchestrating the worker pods, without being bogged down by unnecessary computations.
+
+In summary, the architecture decision to decouple the "npm install" and "pulumi up" functionality into a worker pod addresses the problem of excessive resource consumption and wasted resources, while also improving scalability, flexibility, and resource allocation. [end of text]
+
+

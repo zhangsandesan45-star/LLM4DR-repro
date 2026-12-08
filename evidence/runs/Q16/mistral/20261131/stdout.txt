@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem asks for best practices for configuration-based ID assignment when building out example FHIR (Fast Healthcare Interoperability Resources) resources. In this context, it is important to consider the principles of FHIR design, such as being standardized, scalable, and interoperable.
+
+The architecture decision to create an example resource to hold a list of IDs and use a Group resource with no members, storing IDs as text in a valueCodeableConcept and using the quantity field to store an offset to the next ID, is based on the following design rationales:
+
+1. Standardization: FHIR provides standard resource types to model various healthcare concepts, and using a Group resource is in line with this standard. The Group resource can be used to group multiple resources or represent a container with metadata about the contained resources. In this case, it can be used to group and store configuration-related IDs without requiring a new custom resource type.
+
+2. Scalability: Storing IDs as text in a valueCodeableConcept is a flexible and extensible approach, allowing for easy addition, modification, or removal of IDs. The quantity field can be used to store an offset, indicating the next available ID. This approach can scale to accommodate large numbers of IDs without requiring significant changes to the resource structure.
+
+3. Interoperability: The use of standard FHIR resources and fields ensures interoperability with other healthcare systems and applications, as they are expected to support these resource types and fields. This approach makes it easier for different systems to exchange and process the configuration data.
+
+4. Consistency: Maintaining consistency across different configuration-based ID assignments is important. By using a single approach, such as a Group resource with a valueCodeableConcept and quantity field, it becomes easier to ensure that all IDs are managed in a consistent and organized manner.
+
+5. Flexibility: This approach allows for the addition of metadata, such as descriptions or labels, to be associated with each ID by using the code and display properties of the valueCodeableConcept. This added flexibility can be useful for providing context and improving the understandability of the IDs.
+
+In summary, this architecture decision to use a Group resource to store configuration-based IDs leverages the standardization, scalability, and interoperability of FHIR resources while providing flexibility and consistency in managing IDs. [end of text]
+
+

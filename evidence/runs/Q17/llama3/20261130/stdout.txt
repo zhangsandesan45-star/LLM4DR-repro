@@ -1,0 +1,19 @@
+Based on the architecture problem and decision, here's the design rationale:
+
+**Architecture Problem:** Deny or Audit resources without Encryption with a customer-managed key (CMK) is not part of the policy list, which means there is no recommendation on the scope for this scenario.
+
+**Architecture Decision:** The best practice is to have as much control over your key lifecycle as possible, which can only be achieved using CMK to encrypt the Data Encryption Key (DEK).
+
+**Design Rationale:** The architecture decision is based on the principle of security and control. By using a CMK to encrypt the DEK, the organization has complete control over the key lifecycle, including key creation, rotation, revocation, and deletion. This ensures that the organization can maintain the highest level of security and compliance.
+
+The problem arises because the Azure/Enterprise-Scale policy list does not include the option to deny or audit resources without encryption with a CMK. This omission suggests that the policy list is not comprehensive or up-to-date.
+
+The architecture decision is based on cloud security best practices, which emphasize the importance of controlling the key lifecycle. By using a CMK, the organization can:
+
+1. Ensure that sensitive data is encrypted, which is a fundamental security principle.
+2. Maintain control over the key lifecycle, which is essential for compliance with regulatory requirements.
+3. Avoid dependence on Microsoft's default encryption mechanisms, which may not meet the organization's specific security requirements.
+
+In summary, the architecture decision is driven by the need to maintain control over the key lifecycle and ensure the highest level of security and compliance. By using a CMK to encrypt the DEK, the organization can implement a robust security posture that aligns with cloud security best practices. [end of text]
+
+

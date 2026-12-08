@@ -1,0 +1,54 @@
+{
+  "case_id": "#Discussion 539",
+  "model_sha256": "8d2bf4416eb1ffa998c6453fbe70300fe3832fbd0a8c913740923c11118cb13d",
+  "started": "2026-11-30T09:13:43.914885+08:00",
+  "finished": "2026-11-30T09:13:54.407627+08:00",
+  "returncode": 0,
+  "model": "llama3",
+  "seed": 20261129,
+  "runtime_arguments": [
+    "-dev",
+    "Vulkan1",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-n",
+    "1024",
+    "--temp",
+    "0.7",
+    "--seed",
+    "20261129",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0",
+    "--repeat-penalty",
+    "1",
+    "-st",
+    "--no-display-prompt",
+    "--simple-io",
+    "-sys",
+    "",
+    "--no-escape",
+    "-p"
+  ],
+  "source_record": "frozen_evidence/logs/smoke-llama3-20261130-091343-912048",
+  "source_metadata_sha256": "d6975f8c2071a7b8f0353198e6f522b416de22a928fa8d6d64b7ef433d8eafd1",
+  "files": {
+    "prompt.txt": {
+      "bytes": 943,
+      "sha256": "255e94f1194a0588bcd27573a9055c814620500dfc9cf4ec34693c1d4d88200c"
+    },
+    "stdout.txt": {
+      "bytes": 2553,
+      "sha256": "74763c517712597aa5ae544dedfae627128bec341214c935846bc316f39a0197"
+    },
+    "stderr.txt": {
+      "bytes": 2721,
+      "sha256": "d2b103bf4a43231521fc63c93f115ac47f7ebc99a0667f5fed9f58558e88c0f5"
+    }
+  }
+}

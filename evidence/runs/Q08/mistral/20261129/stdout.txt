@@ -1,0 +1,16 @@
+ Design Rationale:
+
+Given the architecture problem of securing the iFrame implementation of the ChatBot while ensuring proper identification and authentication of users across different domains, the following architecture decision is proposed:
+
+1. HTTPS: Implementing HTTPS is the foundation of securing any web application communication. By using HTTPS, the data transferred between the client and the server will be encrypted, making it difficult for any unauthorized third party to intercept and understand the data. This approach mitigates the risk of sensitive information being exposed during transit.
+
+2. One-time tokens: Instead of sending a JSON Web Token (JWT) upon every request, it is recommended to use a one-time token. A one-time token is a unique token that is valid for a single request and then revoked. By doing this, you can prevent unauthorized users from using the same token multiple times, thereby preventing impersonation.
+
+The design rationale behind this approach is as follows:
+
+* By implementing HTTPS, you ensure that all data transmitted between the client and the server is secure and encrypted, protecting against Man-in-the-Middle (MITM) attacks and data interception.
+* Using one-time tokens, you prevent unauthorized users from using the same token to impersonate another user. This approach ensures that each user's session is unique and can only be used once, providing a higher level of security.
+* By maintaining a blacklist of used one-time tokens, you can prevent reuse of tokens, even if they fall into the wrong hands.
+* Big tech companies like Google and Facebook follow similar practices to ensure secure communication and proper authentication across their services. They use a combination of secure communication protocols (HTTPS), one-time tokens, and other advanced security measures to protect their users' data and maintain the security of their platforms. [end of text]
+
+

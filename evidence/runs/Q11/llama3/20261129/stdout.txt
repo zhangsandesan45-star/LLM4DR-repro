@@ -1,0 +1,17 @@
+A classic debate in software architecture!
+
+The architecture decision is: "You define the interface in the domain and the implementation elsewhere."
+
+The design rationale behind this decision is to maintain the Single Responsibility Principle (SRP) and ensure a clear separation of concerns between the domain and application layers.
+
+The domain layer is responsible for defining the business logic and rules of the application. It encapsulates the domain-specific knowledge and defines the interfaces that other layers can use to interact with the domain. In this case, defining the repository interface in the domain layer means that it is part of the domain's public API, which is essential for the domain's integrity and consistency.
+
+The application layer, on the other hand, is responsible for orchestrating the flow of data and commands to and from the domain. It uses the domain's public API to interact with the domain, including accessing data through the repository interface. By defining the repository interface in the application layer, you would be coupling the application to the specific implementation of the repository, which would be a violation of the SRP.
+
+By defining the repository interface in the domain layer, you decouple the application from the specific implementation of the repository. This allows you to change the implementation of the repository without affecting the application layer. For example, you could switch from a database-backed repository to an in-memory repository or a cloud-based repository without modifying the application layer.
+
+Additionally, defining the interface in the domain layer ensures that the domain's public API is well-defined and rigidly specified, which is essential for maintaining the integrity and consistency of the domain. The application layer can then use this interface to interact with the domain, providing a flexible and reusable way to access the domain's data.
+
+In summary, defining the repository interface in the domain layer ensures a clear separation of concerns, maintains the SRP, and provides a flexible and reusable way to access the domain's data. [end of text]
+
+

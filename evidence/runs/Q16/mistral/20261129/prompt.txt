@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Describe best practices for configuration-based ID assigned by building out example FHIR resources
+Architecture Decision: Create an example resource to hold a list of IDs. ... but a Group resource seems sufficient with no members, e.g. here we store the IDs as text in a valueCodeableConcept in the characteristic field ... we abuse the quantity field to store an offset to the next ID to use.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

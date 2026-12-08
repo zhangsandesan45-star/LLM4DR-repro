@@ -1,0 +1,54 @@
+{
+  "case_id": "#SO 77542899",
+  "model_sha256": "a62468bbef4a991a59c574c04f424c0c2241f33b68b5119403b86935b41977ea",
+  "started": "2026-11-30T08:45:19.631382+08:00",
+  "finished": "2026-11-30T08:45:30.614672+08:00",
+  "returncode": 0,
+  "model": "mistral",
+  "seed": 20261130,
+  "runtime_arguments": [
+    "-dev",
+    "Vulkan1",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-n",
+    "1024",
+    "--temp",
+    "0.7",
+    "--seed",
+    "20261130",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0",
+    "--repeat-penalty",
+    "1",
+    "-st",
+    "--no-display-prompt",
+    "--simple-io",
+    "-sys",
+    "",
+    "--no-escape",
+    "-p"
+  ],
+  "source_record": "frozen_evidence/logs/smoke-mistral-20261130-084519-629010",
+  "source_metadata_sha256": "49cd095f0410c4562d5a20a5ecc7848e07e1cde0799a999ae51614d3529a94e3",
+  "files": {
+    "prompt.txt": {
+      "bytes": 3852,
+      "sha256": "0c3f789006bab4fc5c624200c244a2716a006532a4a32849ba62e759d180e046"
+    },
+    "stdout.txt": {
+      "bytes": 2627,
+      "sha256": "95ea6dfc5ba3237839c57da3be70d1f93947b3dcbec95a7d9ccb79d6c67accf1"
+    },
+    "stderr.txt": {
+      "bytes": 2485,
+      "sha256": "b392948b159a9396b5d76974c3531ff86de3b613f2258300b46fbfdaf302f5e8"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+ Design Rationale:
+
+The architecture decision of having users organize and generate their configuration with desired information obtained from configuration management systems or available APIs is based on a few considerations in light of the architecture problem:
+
+1. Flexibility: By allowing users to configure the SQL exporter with the required database information from external sources, we provide greater flexibility and avoid hardcoding database details within the exporter itself. This approach helps accommodate various use cases and configurations, reducing the need for modifications to the exporter code.
+
+2. Centralization: External configuration management systems such as Ansible, Chef, Puppet, or Kubernetes can store, manage, and update the database configuration information. This centralization approach simplifies the process of managing and maintaining the database configuration, ensuring that any changes are propagated across all instances of the SQL exporter.
+
+3. Scalability: Centralizing the database discovery process also enhances the scalability of the system as a whole. The configuration management systems can easily handle database additions, deletions, and modifications, ensuring that the SQL exporter is always aware of the current state of the database landscape.
+
+4. Security: By keeping the sensitive database information outside of the SQL exporter code, we improve the security of the system. The configuration management systems can be secured and configured with appropriate access controls, ensuring that only authorized users can access the database configuration details.
+
+5. Separation of Concerns: This architecture decision allows separating the concerns of database discovery and configuration from the SQL exporter, making the codebase simpler and more focused on its primary function.
+
+6. Extensibility: This approach enables the system to be easily extended to support other database systems or technologies that may not have built-in discovery mechanisms. Users can simply update their configuration management systems or APIs to include the new information, and the SQL exporter will automatically support the new databases. [end of text]
+
+

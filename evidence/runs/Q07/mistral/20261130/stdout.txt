@@ -1,0 +1,19 @@
+ In Clean Architecture, the Repository layer is responsible for abstracting the underlying data source, such as a database, and providing a convenient interface for retrieving and manipulating domain entities. In this case, the `UsersRepository` class has been implemented, and it appears to be working correctly for querying `User` entities from the database.
+
+The architecture problem at hand revolves around filtering `User` entities in different cases. The current implementation of `UsersRepository` includes a single `filter` method that accepts one or more `whereclause` arguments. This method constructs a SQL `SELECT` statement using the provided `whereclause` arguments and retrieves the filtered `User` entities from the database.
+
+The question is whether it would be better to create a separate filter method for every use case, as suggested by Clean Architecture, or to stick with a single method that accepts varying arguments.
+
+To understand the design rationale behind the architecture decision, it's important to consider the benefits and drawbacks of each approach.
+
+If separate filter methods are created for each use case, the codebase will be more explicit, making it easier to maintain and test. Each filter method would be specific to a particular use case, and its name would reflect the intended usage. This would make it clear what the filter is intended for, reducing the likelihood of errors and misunderstandings.
+
+On the other hand, having a single filter method with varying arguments offers more flexibility, allowing for filtering based on different criteria. However, this approach could lead to increased complexity, making the codebase more difficult to maintain and test. The method's name might not clearly indicate its intended usage, leading to potential confusion.
+
+Given the architecture problem and the provided code, the architecture decision is to create separate filter methods, one for each use case. This approach is more explicit and makes the intentions of the code more clear, which is in line with the Clean Architecture principles.
+
+However, it's essential to note that this decision doesn't mean that the number of filter methods cannot be re-evaluated in the future if the need arises. The design can always be refactored to accommodate new requirements or to simplify the codebase.
+
+So, following the Clean Architecture principles strictly, it would be recommended to create separate "filter" methods for each use case. This decision makes the codebase more explicit, easier to maintain, and less prone to errors and misunderstandings. [end of text]
+
+

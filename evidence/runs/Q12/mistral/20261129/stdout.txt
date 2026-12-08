@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem at hand is about implementing a room reservation system where a user is granted a 5-minute window to book a room, without allowing multiple users to book the same room during that period. The decision I made was to use a database with expiring rows to manage this reservation process.
+
+Here's the rationale behind this decision:
+
+1. Efficiency: When a user visits the reservation detail page, the Reservation service first checks the cache for the inventory. This check is primarily for performance and is not foolproof as other users might have already booked the room within the 5-minute window. To ensure data consistency and prevent multiple bookings, it is essential to have an additional concurrency control mechanism.
+
+2. Concurrency Control: To manage this concurrency issue, I suggest using a database with expiring rows. By inserting a reservation row with an explicit expiry time, we can give the user a 5-minute window to complete the booking process. If another user attempts to book the same room type and date within the 5-minute window, the system will detect that the reservation row is still valid and prevent the second booking.
+
+3. Rollback: In case of a failure during the booking process, the reservation row will expire and the inventory will be released back to the pool, making the room available for other users.
+
+4. Scalability: This approach also scales well, as it can be easily integrated with other systems like caching and load balancers, ensuring optimal performance and high availability.
+
+5. Flexibility: The decision to use a database with expiring rows allows for easy configuration of the reservation window length and provides a flexible solution for accommodating different room types and availability scenarios.
+
+In summary, the architecture decision to use a database with expiring rows addresses the architecture problem by providing efficient concurrency control, a scalable solution, and a flexible and reliable method for managing room reservations with a 5-minute window. [end of text]
+
+

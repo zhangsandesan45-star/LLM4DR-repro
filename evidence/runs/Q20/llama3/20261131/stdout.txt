@@ -1,0 +1,19 @@
+A very interesting architecture-related problem!
+
+**Problem**: Can I use GetX's pre-configured widget `GetMaterialApp` in combination with ShadApp?
+
+**Architecture Decision**: "Please, don't use GetX if you can, especially if you are a beginner."
+
+**Design Rationale**:
+
+The architecture decision is centered around the idea of avoiding unnecessary complexity and ensuring a smooth learning experience for beginners. Here's a breakdown of the design rationale:
+
+1. **GetX's pre-configured widget**: `GetMaterialApp` is a pre-configured widget that provides a basic setup for Material Design apps. While it's convenient, it's still a part of the GetX ecosystem. By using `GetMaterialApp`, you're committing to using GetX for your entire app.
+2. **ShadApp**: ShadApp is a different framework that has its own set of features and configurations. Combining GetX's `GetMaterialApp` with ShadApp would require integrating two separate frameworks, which can lead to unexpected behavior and complexity.
+3. **Beginner-friendly**: The architecture decision specifically advises against using GetX if you're a beginner. This is because GetX has a steeper learning curve due to its unique architecture and dependency injection system. As a beginner, it's essential to focus on building a solid foundation in Flutter and Dart without introducing additional complexity.
+4. **Principle of simplicity**: The decision is guided by the principle of simplicity. By avoiding the use of GetX, you're minimizing the number of moving parts and potential sources of complexity. This allows you to focus on building a robust and maintainable app without unnecessary dependencies.
+5. **Alternative solutions**: Instead of using GetX's `GetMaterialApp` with ShadApp, you could explore alternative solutions, such as using Flutter's built-in `MaterialApp` widget or other Material Design-based widgets. These options would allow you to maintain a simpler architecture and avoid the potential complexity of integrating two frameworks.
+
+In summary, the architecture decision advises against using GetX's `GetMaterialApp` with ShadApp, especially for beginners, due to the potential complexity and steep learning curve. Instead, consider alternative solutions that ensure a simpler and more maintainable architecture. [end of text]
+
+

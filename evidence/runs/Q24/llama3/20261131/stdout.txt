@@ -1,0 +1,19 @@
+The given architecture problem highlights the need for auto-discovery of target databases in sql_exporter, which is currently not supported. The problem arises because similar scrapers like postgres_exporter and pg_exporter have a built-in mechanism to discover databases and run metrics queries on each one.
+
+The architecture decision provided suggests that users are expected to organize or generate their configuration with the desired information obtained from configuration management systems or available APIs. This decision seems to be driven by the need for explicit configuration and management of target databases.
+
+Design Rationale:
+
+The architecture decision is likely driven by the following reasons:
+
+1. **Explicit Configuration**: By requiring users to explicitly provide configuration information, the system designers may be aiming to ensure that users have a clear understanding of what data they want to scrape and how. This approach can lead to more accurate and targeted scraping, as users are forced to think carefully about what they want to collect.
+
+2. **Flexibility and Customization**: By allowing users to provide configuration information through APIs or configuration management systems, the system designers may be aiming to provide flexibility and customization options. This can be particularly useful in environments where different teams or users have different requirements or constraints.
+
+3. **Avoiding Complexity**: By not implementing auto-discovery, the system designers may be avoiding the complexity that comes with implementing such a feature. Auto-discovery can be a challenging problem to solve, especially in environments where database schema and structure can be complex.
+
+However, the architecture problem highlights the potential limitations of this approach. Without auto-discovery, users may need to manually manage and update their configuration, which can become tedious and error-prone. This may lead to inconsistencies and errors in the scraping process.
+
+In light of the architecture problem, it may be worth considering a hybrid approach that combines explicit configuration with auto-discovery. For example, users could provide a list of target databases, and the system could use APIs or configuration management systems to obtain additional information about each database, such as its schema or structure. This approach would provide a balance between flexibility and customization, while also addressing the need for auto-discovery. [end of text]
+
+

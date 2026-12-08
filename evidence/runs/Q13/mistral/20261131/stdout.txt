@@ -1,0 +1,23 @@
+ Design Rationale:
+
+The architecture problem identified with dbt-labs/dbt-core is the inability to dynamically define schema, table, and column names for foreign key constraints. This issue results in hard-coding these names, leading to several drawbacks such as:
+
+1. Incorrect DAG dependencies: If the schema, table, or column names change, it may create incorrect dependencies in the DAG, leading to issues in data pipelines.
+2. Lack of support for multi-environment: Hard-coding schema, table, and column names makes it challenging to support multiple environments, as changes would need to be manually updated in each environment.
+3. Hacky workarounds: To overcome the limitations, developers might resort to hacky workarounds, which can be error-prone and difficult to maintain.
+
+To address these issues, the architecture decision is to support ref in foreign key constraint expressions at both the model and column level.
+
+Design Rationale:
+
+1. Flexibility: Allowing the use of ref in foreign key constraints provides the flexibility to dynamically reference schema, table, and column names. This feature enables better support for multi-environment setups and reduces the need for manual updates.
+
+2. Improved error handling: By implementing ref support, dbt-labs/dbt-core can provide better error handling. For instance, if a referenced table doesn't exist, an error will be raised, allowing developers to quickly identify and address the issue.
+
+3. Enhanced maintainability: Ref support simplifies the process of managing schema, table, and column names across environments. Developers can define the relationships between tables using refs, which are then resolved during the build process.
+
+4. Improved testing and version control: Supporting refs in foreign key constraints makes it easier to test and version control the database schema. This feature allows better management of schema changes and ensures that the database remains consistent with the data pipelines.
+
+5. Better compatibility: Ref support makes dbt-labs/dbt-core more compatible with various databases and their specific foreign key constraint syntaxes. This feature ensures that dbt-labs/dbt-core can be effectively used in a wide range of environments and databases. [end of text]
+
+

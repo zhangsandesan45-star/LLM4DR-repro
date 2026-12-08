@@ -1,0 +1,16 @@
+What a great architecture problem!
+
+The architecture decision is to use a database of hold rows with an explicit expiry time to implement the locking mechanism for holding a room for 5 minutes.
+
+The design rationale behind this decision is to ensure that the locking mechanism is efficient, scalable, and fault-tolerant. Here are some key considerations:
+
+1. **Concurrency control**: The problem statement requires that multiple users should not be able to book the same room type on the same date. To achieve this, the system needs to ensure that only one user can hold the room for a short period (5 minutes) before it is actually booked. A database of hold rows with an explicit expiry time provides a scalable and reliable way to achieve concurrency control.
+2. **Efficient locking**: Instead of using a cache-based locking mechanism, which might lead to cache invalidation issues, the database-based approach ensures that the locking mechanism is decoupled from the Reservation service. This reduces the complexity of the system and makes it easier to reason about.
+3. **Scalability**: As the number of users increases, the system needs to be able to handle a large number of concurrent requests. A database-based locking mechanism can easily scale horizontally by sharding the database or using distributed locking mechanisms.
+4. **Fault tolerance**: If the Reservation service or the caching layer fails, the database-based locking mechanism ensures that the locking mechanism remains intact. This ensures that the system remains consistent and fault-tolerant.
+5. **Explicit expiry time**: By using an explicit expiry time for each hold row, the system ensures that the lock is automatically released after 5 minutes, even if the user's request is not completed. This prevents the lock from being held indefinitely, which would cause other users to be unable to book the room type.
+6. **Data integrity**: The database-based approach ensures that the inventory data remains consistent and accurate. Each hold row is associated with a specific hotel-id, room-type-id, and date, which ensures that the locking mechanism is tied to the specific room type on the specific date.
+
+In summary, the database-based locking mechanism with explicit expiry time provides a scalable, fault-tolerant, and efficient way to implement the holding mechanism for room reservations. It ensures that the system remains consistent and accurate, even in the presence of concurrent requests and failures. [end of text]
+
+

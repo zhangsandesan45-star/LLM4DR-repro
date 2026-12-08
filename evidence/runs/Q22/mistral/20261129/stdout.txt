@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem at hand is the inability to place place names or text overlays on top of data layers in most Python-based geospatial visualization libraries, which is crucial for maintaining geographic context. This issue is common in these libraries due to the way they handle rendering and the order in which different layers are drawn.
+
+The architecture decision aims to address this problem by utilizing Mapbox/Maplibre's "custom style layer" feature. This feature allows users to write custom WebGL code that gets added to the same rendering context as Maplibre. By using this feature, a user can render additional layers or overlays, such as text or place names, on top of the existing data layers, ensuring the geographic context is not lost.
+
+The decision to use Mapbox/Maplibre's custom style layer is based on the following design rationale:
+
+1. Flexibility: Mapbox/Maplibre's custom style layer offers greater flexibility in rendering geospatial data, as it allows users to write custom WebGL code, which can be tailored to specific use cases and requirements, such as placing text on top of data layers.
+
+2. Performance: Mapbox/Maplibre's WebGL-based rendering engine is highly performant, which is essential for handling large datasets and complex visualizations. By using the same rendering context, overlays and data layers can be rendered efficiently, without requiring additional resources.
+
+3. Interoperability: Mapbox/Maplibre's custom style layer is compatible with other popular geospatial visualization libraries like Deck.gl. This compatibility enables users to leverage the strengths of both libraries, such as Deck.gl's ability to handle complex geospatial data and Mapbox/Maplibre's custom style layer for rendering text and overlays on top of data layers.
+
+4. Maintaining context: By using the custom style layer to place text or place names on top of data layers, the architecture decision ensures that geographic context is maintained, making it easier for users to understand and interpret the data being presented.
+
+In summary, the architecture decision to use Mapbox/Maplibre's custom style layer to solve the problem of placing text or place names on top of data layers is based on its flexibility, performance, interoperability, and the importance of maintaining geographic context. This decision allows users to create more informative and contextually rich geospatial visualizations, making it a valuable choice for data exploration and analysis. [end of text]
+
+

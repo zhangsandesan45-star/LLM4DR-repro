@@ -1,0 +1,38 @@
+0.00.157.262 I llama_completion: llama backend init
+0.00.157.268 I llama_completion: load the model and apply lora adapter, if any
+0.03.500.739 I cmn          init: llama threadpool init, n_threads = 24
+0.03.853.285 I llama_completion: chat template is available, enabling conversation mode (disable it with -no-cnv)
+0.03.853.298 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.03.853.436 I llama_completion: chat template example:
+<|start_header_id|>system<|end_header_id|>
+
+You are a helpful assistant<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Hello<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+Hi there<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+How are you?<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+0.03.853.438 I 
+0.03.853.475 I system_info: n_threads = 24 (n_threads_batch = 24) / 32 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.03.853.479 I 
+0.03.854.150 I sampler seed: 20261131
+0.03.854.173 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 0, top_p = 1.000, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.700
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.03.854.181 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> ?top-k -> ?typical -> ?top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+0.03.854.182 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 1024, n_keep = 1
+0.03.854.182 I 
+0.13.225.102 I common_perf_print:    sampling time =    1236.78 ms
+0.13.225.105 I common_perf_print:    samplers time =    1113.61 ms /  1150 tokens
+0.13.225.106 I common_perf_print:        load time =    3411.25 ms
+0.13.225.110 I common_perf_print: prompt eval time =     295.80 ms /   486 tokens (    0.61 ms per token,  1643.00 tokens per second)
+0.13.225.113 I common_perf_print:        eval time =    7805.18 ms /   663 runs   (   11.77 ms per token,    84.94 tokens per second)
+0.13.225.114 I common_perf_print:       total time =    9371.83 ms /  1149 tokens
+0.13.225.116 I common_perf_print: unaccounted time =      34.07 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+0.13.225.117 I common_perf_print:    graphs reused =        659
+0.13.225.119 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

@@ -1,0 +1,15 @@
+The architecture decision is to create separate "filter" methods, one for each use case, which aligns with the principles of Clean Architecture.
+
+Here's the design rationale:
+
+1. **Separation of Concerns**: Clean Architecture emphasizes the separation of concerns between the business logic and the infrastructure layer. By having separate filter methods, each method can focus on a specific use case, making it easier to maintain and test.
+2. **Domain-Driven Design**: The Repository pattern is designed to encapsulate the business logic of the application. In this case, the filter methods are part of the Repository layer, which means they should be responsible for filtering data in a way that makes sense for the specific use case.
+3. **Testability**: Having separate filter methods makes it easier to test each use case independently. This is because each method has a clear and focused responsibility, making it easier to write unit tests that cover specific scenarios.
+4. **Flexibility**: Separate filter methods allow for more flexibility when it comes to future changes or additions to the application. If a new use case arises, a new filter method can be created without affecting the existing ones.
+5. **Readability and Maintainability**: With separate filter methods, the code is more readable and maintainable. Each method has a clear purpose, making it easier to understand and modify.
+
+The alternative approach, which is to develop a single filter method, would lead to a more complex and less maintainable codebase. A single filter method would need to handle multiple use cases, which would make it harder to test, maintain, and extend.
+
+In summary, the decision to create separate filter methods aligns with the principles of Clean Architecture, promoting separation of concerns, domain-driven design, testability, flexibility, and readability and maintainability. [end of text]
+
+

@@ -1,0 +1,4 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: I don't like that I need to define my repositories in the domain layer... it is the application layer that defines what it wants... why don't I define the repository interface on the spot there, in the application layer, where it is needed, instead of in the domain layer?
+Architecture Decision: This is why you define the interface in the domain and the implementation elsewhere.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

@@ -1,0 +1,15 @@
+ Design Rationale:
+
+The decision to have a local cache of user fields from Fief in your FastAPI service aligns well with the problem statement as it addresses the requirement of integrating user management, authentication, session management, and token lifecycle with Fief, while also considering best practices and architecture patterns.
+
+The primary reason for this decision is to optimize performance by reducing the number of requests to Fief for common user fields. By caching user fields locally, your FastAPI service can quickly retrieve the necessary information without making an additional request to Fief. This is particularly important for high-traffic applications where response times and efficiency are critical.
+
+Furthermore, this decision also allows you to extend user fields for the context of your application without modifying Fief directly. This flexibility is essential as different applications may have unique user fields that are not available in Fief by default. By leveraging Fief's support for custom user fields, you can add and manage these fields locally while keeping the core user data in Fief.
+
+Additionally, this decision helps maintain a clean separation of concerns between your FastAPI service and Fief, as user authentication and management are handled by Fief, and your FastAPI service is responsible for managing the local cache and application-specific user fields.
+
+However, it is essential to ensure proper synchronization between the local cache and Fief to maintain data consistency. This can be achieved through periodic syncing or real-time updates, depending on your application's requirements and resources.
+
+Overall, this architecture decision effectively addresses the problem statement by integrating Fief with your FastAPI service, optimizing performance, and providing flexibility to manage application-specific user fields. [end of text]
+
+

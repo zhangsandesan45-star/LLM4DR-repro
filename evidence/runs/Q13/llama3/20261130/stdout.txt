@@ -1,0 +1,15 @@
+Here's a breakdown of the architecture decision and its design rationale in the context of the architecture problem:
+
+**Architecture Decision:** Instead of hard-coding database.schema.table names when setting foreign key constraints, support the use of `ref` in foreign key constraint expressions at both the model and column levels.
+
+**Design Rationale:**
+
+1. **Decoupling**: By supporting the use of `ref` in foreign key constraint expressions, the architecture decision decouples the foreign key constraint definition from the specific database schema. This means that the same model can be used with different database schema names, making it easier to support multi-environment deployments.
+2. ** Flexibility**: The `ref` syntax allows users to define foreign key constraints in a more flexible way, without being tied to specific database schema names. This makes it easier to evolve the database schema over time, without having to update the model definitions.
+3. **Improved maintainability**: By avoiding hard-coded database schema names, the architecture decision reduces the risk of errors and inconsistencies in the model definitions. This makes it easier to maintain and update the models over time.
+4. **Enhanced reusability**: The use of `ref` in foreign key constraint expressions makes it easier to reuse models across different database environments, without having to modify the model definitions.
+5. **Improved scalability**: By supporting the use of `ref` in foreign key constraint expressions, the architecture decision enables the model to be used with larger and more complex databases, without having to worry about the specifics of the database schema.
+
+Overall, the architecture decision provides a more flexible, scalable, and maintainable solution to the problem of hard-coding database schema names in foreign key constraints. It allows users to define foreign key constraints in a more abstract way, which makes it easier to adapt to changing database schema requirements over time. [end of text]
+
+

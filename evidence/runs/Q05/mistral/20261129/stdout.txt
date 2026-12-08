@@ -1,0 +1,21 @@
+ Design Rationale:
+
+The architecture problem at hand involves having multiple instances of a Microservice, each performing CRUD operations on a Postgres database and sending intents to another service via a messaging system using a transactional outbox pattern. The concern is that having multiple instances processing the outbox table could lead to duplicates, unnecessary resource utilization, and potential inconsistencies.
+
+The proposed architecture decision is to have a single instance handling the outbox processing. This decision is based on the following design rationales:
+
+1. Eliminate Duplicates: By having a single instance processing the outbox table, you ensure that each intent is processed only once, thereby eliminating the potential for duplicate messages and unnecessary resource utilization.
+
+2. Consistency: A single outbox processor ensures data consistency by processing intents in a centralized manner. Multiple instances could potentially lead to inconsistent processing, as they may not be aware of each other's state.
+
+3. Scalability: While having multiple instances may seem like a scalable solution initially, it can lead to unnecessary complexities and potential inconsistencies. A single instance handling the outbox processing can be easily scaled horizontally by adding more resources, such as increased memory or CPU, as needed.
+
+4. Simplification: A single instance of the outbox processor simplifies the overall architecture by reducing the number of components, making it easier to manage, monitor, and maintain.
+
+5. Resource Utilization: Having a single instance processing the outbox table ensures that resources are utilized efficiently, as there is no unnecessary duplication of effort or processing.
+
+6. Flexibility: A separate service or infrastructure setup for the outbox processor provides the flexibility to scale and adapt to changing requirements, such as handling high volumes of intents, integrating with new messaging systems, or implementing advanced processing logic.
+
+In summary, the architecture decision to have a single instance of the outbox processor addresses the concerns of potential duplicates, unnecessary resource utilization, and potential inconsistencies that may arise from having multiple instances processing the outbox table. It simplifies the architecture, ensures data consistency, and provides flexibility to adapt to changing requirements. [end of text]
+
+

@@ -1,0 +1,13 @@
+ Design Rationale:
+
+Given the architecture problem of wanting to make major architectural changes to support multiple regions and considering the benefits of using Go for the PocketHost overhaul, the proposed architecture decision of writing a Go proxy that launches separate Docker containers with PocketBase has several design rationales:
+
+1. Scalability and Flexibility: By writing a Go proxy that launches separate Docker containers with PocketBase, we can achieve better scalability and flexibility. Each container can run an instance of PocketBase, and the Go proxy can distribute requests to the appropriate container based on the region or any other relevant criteria. This approach allows us to easily scale up or down by adding or removing containers as needed.
+2. Maintainability and Modularity: By decoupling the proxy server and the PocketBase instance, we can improve maintainability and modularity. Each component has its own responsibility, and changes to one component should not impact the other. This makes it easier to develop, test, and deploy new features or fixes.
+3. Simplified Configuration and Deployment: Using separate containers for each PocketBase instance makes it easier to configure and deploy the system. We can define and manage configurations for each container using Docker Compose or Kubernetes, and we can automate the deployment process using tools like Docker Swarm or Kubernetes.
+4. Improved Security: By using separate containers for each PocketBase instance, we can improve security by isolating each instance from the others. This reduces the attack surface and minimizes the risk of a security breach affecting multiple instances.
+5. Support for Multiple Regions: The Go proxy approach allows us to easily support multiple regions by distributing requests to the appropriate container based on the region. This can be achieved through various means, such as load balancing or geolocation routing.
+
+Overall, the proposed architecture decision of writing a Go proxy that launches separate Docker containers with PocketBase addresses the architecture problem by providing a scalable, flexible, maintainable, and secure solution that supports multiple regions and aligns with the planned architectural changes for PocketHost v1.0. [end of text]
+
+

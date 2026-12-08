@@ -1,0 +1,19 @@
+The author of the architecture decision is correct. According to the Clean Architecture principles, each use case should have its own specific query method. This is because each use case represents a distinct business requirement, and the query method is responsible for retrieving the data that satisfies that requirement.
+
+In this case, the `filter` method in the `UsersRepository` class is a good start, but it's not specific enough to handle all the different use cases. For example, the `get_users_with_contacts` and `get_users_without_contacts` methods require different filtering logic, which cannot be handled by a single `filter` method.
+
+By having separate methods for each use case, you can:
+
+1. Keep the logic specific to each use case: Each method can focus on the specific filtering requirements of that use case, making the code easier to understand and maintain.
+2. Make the code more modular: By breaking down the filtering logic into separate methods, you can reuse these methods in other parts of the application without having to duplicate the code.
+3. Improve testability: With separate methods for each use case, you can write specific tests for each use case, making it easier to ensure that each method behaves as expected.
+
+The alternative approach, where you try to cram all the filtering logic into a single `filter` method, can lead to:
+
+1. Code complexity: The `filter` method would become increasingly complex, making it harder to understand and maintain.
+2. Lack of modularity: The code would become tightly coupled, making it harder to reuse or refactor.
+3. Reduced testability: With a single `filter` method, it would be harder to write specific tests for each use case, making it more difficult to ensure that the code behaves as expected.
+
+In summary, having separate methods for each use case is a better approach, as it allows for more modular, maintainable, and testable code. [end of text]
+
+

@@ -1,0 +1,17 @@
+ Design Rationale:
+
+The architecture problem describes the issue of not being able to place place names or text on top of data layers in popular Python-based geospatial visualization libraries. This is a common requirement in geospatial analysis and visualization, as maintaining geographic context is essential.
+
+The proposed architecture decision is to utilize Mapbox/Maplibre's custom style layer and combine it with deck.gl to achieve the desired interleaving of text and data layers.
+
+The design rationale behind this decision is based on the following considerations:
+
+1. Mapbox/Maplibre's custom style layer: Mapbox and Maplibre offer a custom style layer, which allows users to write custom WebGL code that gets added to the same context as Mapbox is already using. This is an essential feature since it provides the flexibility to create custom visualizations, including placing text on top of data layers, which is not natively supported in most geospatial visualization libraries.
+
+2. Deck.gl integration: Deck.gl, a popular data visualization library, implements MapboxOverlay, which enables rendering some deck layers in the same context as Mapbox. By leveraging Deck.gl's MapboxOverlay, we can take advantage of Mapbox's custom style layer while using Deck.gl for data visualization, enabling the desired interleaving of text and data layers.
+
+3. Combining geospatial context and custom visualizations: The architecture decision allows us to maintain the geospatial context provided by Mapbox or Maplibre while still having the flexibility to create custom visualizations, including the interleaving of text and data layers. This is essential for effectively communicating complex geospatial data and insights.
+
+In summary, the architecture decision to use Mapbox/Maplibre's custom style layer and Deck.gl's MapboxOverlay enables the interleaving of text and data layers, providing the necessary geospatial context while maintaining the flexibility to create custom visualizations. [end of text]
+
+

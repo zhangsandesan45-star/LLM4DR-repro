@@ -1,0 +1,14 @@
+ The given architecture problem involves building a separate microservice app while maintaining the existing authentication and authorization logic in the current Spring Boot app. To address this problem, the architecture decision suggests designing an API Gateway that will handle authentication and authorization for all incoming requests before forwarding them to the appropriate microservices.
+
+The design rationale for this decision is as follows:
+
+1. Centralization of Security: By having the API Gateway handle authentication and authorization, we centralize the security logic, making it easier to manage and maintain. This is particularly useful when dealing with multiple microservices that might have different security requirements.
+2. Simplification of Microservices: Each microservice can focus on its specific business logic without dealing with authentication and authorization. This leads to simpler and more focused microservices.
+3. Better Control over Incoming Traffic: The API Gateway provides a central point of control for incoming traffic, enabling us to perform tasks like rate limiting, caching, and other optimizations before forwarding the requests to the microservices.
+4. Consistent User Experience: The API Gateway can provide a consistent user experience by ensuring that all microservices follow the same authentication and authorization rules. This is important for maintaining a cohesive application architecture.
+
+As for the question of whether the request should first go to the intended service or the auth service, it is best practice for the request to first go to the API Gateway, then to the auth service, and finally to the intended microservice. This approach allows the API Gateway to perform authentication and authorization before forwarding the request to the appropriate microservice, ensuring that only authenticated and authorized requests reach the microservices.
+
+Regarding the effective connection of the two services, one common approach is to use a service discovery tool like Netflix Eureka, which enables the API Gateway and microservices to register and discover each other's endpoints dynamically. Another option is to use a load balancer or reverse proxy that can forward requests to both the API Gateway and microservices. Spring Cloud Gateway, which is a popular choice for implementing API Gateways in a Spring Boot environment, supports both of these approaches. [end of text]
+
+

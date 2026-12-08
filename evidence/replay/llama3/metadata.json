@@ -1,0 +1,54 @@
+{
+  "case_id": "#SO 76296961",
+  "model_sha256": "8d2bf4416eb1ffa998c6453fbe70300fe3832fbd0a8c913740923c11118cb13d",
+  "started": "2026-12-08T16:18:54.608001+08:00",
+  "finished": "2026-12-08T16:19:23.027428+08:00",
+  "returncode": 0,
+  "model": "llama3",
+  "seed": 20261129,
+  "runtime_arguments": [
+    "-dev",
+    "Vulkan1",
+    "-ngl",
+    "99",
+    "-c",
+    "8192",
+    "-n",
+    "1024",
+    "--temp",
+    "0.7",
+    "--seed",
+    "20261129",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0",
+    "--repeat-penalty",
+    "1",
+    "-st",
+    "--no-display-prompt",
+    "--simple-io",
+    "-sys",
+    "",
+    "--no-escape",
+    "-p"
+  ],
+  "source_record": "clean-replay/llama3",
+  "source_metadata_sha256": "fdaf6d7cd52772ae9f402e9a6284204f643c40409a0cfc3719053c301e4cbe77",
+  "files": {
+    "prompt.txt": {
+      "bytes": 1828,
+      "sha256": "b179d2d8d5fb3572cd8b8e62ff307ea65ea6e63fa0a665f6cc7e9789f330dac8"
+    },
+    "stdout.txt": {
+      "bytes": 3070,
+      "sha256": "e3909a1b84ddf0d7c6dbae6c0382af30699b9d6152d63d804cfb14480f7e29f8"
+    },
+    "stderr.txt": {
+      "bytes": 2721,
+      "sha256": "8667b19807cfb6ba561183f8a74ecd285f6b9ff2e59f1a1bef2ba94a5fdb9412"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+ The architecture problem at hand is the need to maintain a specific order of attachments in an ActivityStreams data model, while the default representation of attachments is an unordered set. To address this issue, the architecture decision is to introduce a new property called "orderedAttachment" that explicitly represents the ordered list of attachments.
+
+The design rationale behind this decision is as follows:
+
+1. Preserve order: The primary goal is to preserve the order of attachments, which is an essential requirement in certain use cases. By introducing a new property called "orderedAttachment," we can explicitly represent the ordered list of attachments in the data model.
+
+2. Extensibility: The ActivityStreams data model is designed to be extensible, and new properties can be added to the model as long as they follow the prescribed naming conventions and context definitions. By introducing a new property, we avoid modifying the existing "attachment" property or changing its default behavior, which would introduce backward compatibility issues.
+
+3. Transparency: Explicitly representing the ordered list of attachments in a separate property makes the data model more transparent. Developers and consumers of the data can easily understand that "orderedAttachment" represents the ordered list of attachments, while "attachment" represents the unordered set of attachments.
+
+4. Compatibility: The architecture decision is designed to be compatible with the existing ActivityStreams data model. The data model remains valid and correctly represents the attachments even when the "orderedAttachment" extension is not used. This ensures that data generated with this extension remains interoperable with systems that do not support the extension.
+
+5. Performance: The architecture decision does not introduce any significant performance implications. The data model remains compact and efficient, and the addition of a new property does not significantly impact the overall data size or processing complexity. [end of text]
+
+

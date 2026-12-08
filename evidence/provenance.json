@@ -1,0 +1,8 @@
+{
+  "source_archive": "12_复现仓库候选包.zip",
+  "source_archive_sha256": "9099ce2f2530678f058e130addc7e7dfdc2f84e445a0600315038199231f3db6",
+  "frozen_manifest_sha256": "85b321a48f89600515edba47b86d252822e1fb58de591d34eea0609919df7fec",
+  "cases_sha256": "bc9d673b0bfaf769edcd05c3a22afa29dece31434af29e481b6562bffc86f0c7",
+  "origin_index_sha256": "6e796581126ee518b7f1055549caac4728038642dea48d6d9a842196ce80c6e3",
+  "historical_runs": 144
+}

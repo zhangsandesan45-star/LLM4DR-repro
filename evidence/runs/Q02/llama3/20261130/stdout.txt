@@ -1,0 +1,27 @@
+The architecture problem at hand is that you have a Spring Boot app that handles JWT-based authentication and authorization, and you want to build a separate API Gateway app that can utilize this authentication and authorization mechanism to forward requests to other microservices. You're looking for guidance on how to design the API Gateway and connect it to the existing app.
+
+The architecture decision provided addresses this problem by outlining a step-by-step approach to designing and implementing the API Gateway. Here's a breakdown of the rationale behind each decision:
+
+**1. Design the API Gateway:** This decision is based on the need to create a single entry point for all incoming requests to your microservices. The API Gateway will act as a facade, receiving requests, authenticating and authorizing them, and then forwarding them to the intended microservice. This approach allows you to decouple the authentication and authorization logic from the individual microservices, making it easier to manage and maintain.
+
+**2. Create a new Spring Boot app:** This decision is straightforward, as a new Spring Boot app is needed to serve as the API Gateway. This app will be responsible for receiving incoming requests and forwarding them to the appropriate microservice.
+
+**3. Configure the API Gateway:** Configuring the API Gateway involves defining routes for each microservice and setting up authentication and authorization filters. By reusing the existing security configuration from your already built app, you can leverage the authentication and authorization mechanisms you've already implemented. This decision makes sense because you've already invested time and effort into developing the authentication and authorization logic, so it's beneficial to reuse it.
+
+**4. Implement request forwarding:** Once the request is authenticated and authorized, the API Gateway will forward it to the intended microservice using Spring's RestTemplate or WebClient. This decision is based on the need to decouple the API Gateway from the individual microservices, allowing each microservice to operate independently.
+
+**5. Handle responses:** The API Gateway will receive the response from the microservice and return it to the client. This decision is based on the need to provide a single entry point for all incoming requests and to manage the responses from each microservice.
+
+In terms of the order of operations, it's recommended to have the request go to the auth service first and then to the intended service. This approach is known as the " authenticate-then-authorize" pattern. Here's why:
+
+* The auth service will authenticate the request using the existing security configuration.
+* Once authenticated, the auth service will authorize the request and determine whether it's allowed to proceed.
+* If authorized, the auth service will forward the request to the intended microservice.
+* The intended microservice will then process the request and return the response to the API Gateway.
+* The API Gateway will then return the response to the client.
+
+This pattern provides a clear separation of concerns between authentication and authorization. The auth service is responsible for verifying the identity of the request and determining whether it's authorized to proceed, while the intended microservice is responsible for processing the request and returning the response.
+
+In summary, the architecture decision provides a clear approach to designing and implementing an API Gateway that can utilize the existing authentication and authorization mechanism from your already built app. By following these steps, you can create a robust and scalable API Gateway that can manage incoming requests and forward them to the appropriate microservices. [end of text]
+
+

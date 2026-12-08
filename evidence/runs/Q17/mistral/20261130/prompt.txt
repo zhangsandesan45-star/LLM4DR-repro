@@ -1,0 +1,5 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: Azure/Enterprise-Scale
+Deny or Audit resources without Encryption with a customer-managed key (CMK) is not part of the policy list. This means it lack recommendation on the scope. Back to some of the other ALZ policies questions, why do policy initiatives exist that are not used or recommended?
+Architecture Decision: best practice (which might not be 'Microsoft best practice', but 'cloud security best practice') is to have as much control over your key lifecycle as possible. This can only be achieved using CMK to encrypt the DEK.
+Please provide the design rationale of the architecture decision in light of the architecture problem.

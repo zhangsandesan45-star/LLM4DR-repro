@@ -1,0 +1,16 @@
+Here's a breakdown of the design rationale behind the architecture decision:
+
+**Problem**: The Uru patcher was not designed to handle bundles, specifically Mac bundles, which are directories containing multiple files and folders. The issue is that the patcher can add new files to a bundle, but cannot delete files that should no longer be present, leading to potential code signing errors.
+
+**Decision**: Adding a "Mac bundle" flag to the manifest, which triggers a folder-based hash traversal instead of a file-based hash.
+
+**Rationale**:
+
+1. **Code signing**: By using a folder-based hash, the Uru patcher can accurately capture the contents of a Mac bundle, ensuring that changes to the bundle are properly reflected in the hash. This addresses the code signing issue, as the patcher can now verify the integrity of the bundle without introducing conflicts.
+2. **Alphabetical order traversal**: Traversing the bundle's contents in alphabetical order ensures that the patcher processes files and folders consistently, which is critical for accurate hashing. This approach also helps prevent the patcher from merging different versions of a bundle, which could lead to code signing errors.
+3. **Incremental hash building**: Building the hash of the bundle's contents incrementally allows the patcher to efficiently calculate the hash without having to rehash the entire bundle. This approach also enables the patcher to detect changes to individual files within the bundle, ensuring that the hash reflects the bundle's updated contents.
+4. **Manifest-based flag**: Using a "Mac bundle" flag in the manifest provides a clear indication to the Uru patcher that it needs to handle the bundle differently. This flag-based approach allows for a simple and efficient way to distinguish between regular files and Mac bundles, making the patcher more robust and adaptable to different types of content.
+
+Overall, the architecture decision addresses the problems associated with patching Mac bundles by providing a solution that is both efficient and accurate. The incremental hash building and alphabetical order traversal ensure that the patcher can effectively capture the contents of a bundle, while the "Mac bundle" flag in the manifest provides a clear indication of how to handle the bundle differently. [end of text]
+
+

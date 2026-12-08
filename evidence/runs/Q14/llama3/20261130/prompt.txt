@@ -1,0 +1,8 @@
+I will provide an architecture-related problem and the corresponding architecture decision.
+Architecture Problem: pulumi/pulumi-kubernetes-operator
+Hello Pulumi team! I've been using Pulumi for years and recently started using Pulumi Kubernetes Operator.
+Having 40+ stacks based on the same typescript npm project taken care of by one Pulumi operator installation I found design problems in the operator.
+
+When it runs npm install and Pulumi code for several stacks it consumes a lot of CPU and memory. But this happens only after git changes. So most of the time operator pod is doing nothing when there are no git changes. But I need to have it with proper CPU and Memory requests set to avoid OOM Kill. So the pod's resources are underutilized. It is burning money most of the time.
+Architecture Decision: As a solution, I would decouple the "npm install" and "pulumi up" functionality from the operator pod into a worker pod so the operator could assign the worker pod onto one stack individually to provision it and once the stack is done the worker should die 
+Please provide the design rationale of the architecture decision in light of the architecture problem.

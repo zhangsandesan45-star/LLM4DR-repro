@@ -1,0 +1,19 @@
+ Design Rationale:
+
+The architecture problem at hand revolves around the placement of classes implementing the Strategy Pattern and the potential circular dependencies that may arise when these classes require access to different services.
+
+The architecture decision proposes adding a new layer called "Common" to the existing three-layer architecture. This new layer will serve as a repository for all classes that may be required by different services but do not neatly fit into the existing Presentation, Services, or Data layers.
+
+The rationale behind this decision is as follows:
+
+1. Decoupling: By placing strategy classes in the Common layer, we are able to decouple them from individual services. This reduces the likelihood of circular dependencies, as the strategies no longer rely on a specific service to function.
+
+2. Flexibility: The Common layer provides a flexible solution for managing shared logic that may be used by multiple services. By collecting these classes in a single location, we make it easier to reuse and maintain the codebase.
+
+3. Improved organization: The addition of the Common layer allows us to better organize our codebase and clearly separate concerns. This not only makes our architecture more modular but also easier to understand and navigate.
+
+4. Scalability: With the Common layer in place, we can more easily add new strategies or modify existing ones without having to worry about the impact on individual services. This makes our architecture more scalable and better suited to handle future growth.
+
+5. Reduced complexity: The Common layer simplifies the architecture by providing a single, centralized location for managing shared logic. This makes the architecture easier to understand and maintain, ultimately reducing overall complexity. [end of text]
+
+
