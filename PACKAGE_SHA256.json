@@ -1,0 +1,38 @@
+{
+  "README.md": {
+    "bytes": 1933,
+    "sha256": "9b215dd1cac7e3b946a197010fe73dbd8c833b2332dc6baceadf9463af663375"
+  },
+  "environment.md": {
+    "bytes": 2446,
+    "sha256": "0cb7ca6d2f90f636253be8aa337865c761a647ce3d5b17d3c872d65264c2a70f"
+  },
+  "sample_24.csv": {
+    "bytes": 1802,
+    "sha256": "a14189ec849791c14f5afb1963b819c4b99d10b6cc64cb87b036e148e94a72ac"
+  },
+  "requirements.txt": {
+    "bytes": 35,
+    "sha256": "46c04f6800307c3975ded7d0609188b499df9d0170dc586815e361baabaa21f3"
+  },
+  "scripts/prepare_cases.py": {
+    "bytes": 1670,
+    "sha256": "1667496a36c1d280e40c0fe765c063b3a62dc34c138b9be44b3ef5d578f3c8d0"
+  },
+  "scripts/smoke.py": {
+    "bytes": 4660,
+    "sha256": "3eba66a937144cfc12657574146dd886759eadc6a132971a481e9bb24de3032f"
+  },
+  "scripts/run_batch.py": {
+    "bytes": 766,
+    "sha256": "279d7e5b5d76247081c93378351a9bb8fceae4a34ce115e9688b94cb3d5e8178"
+  },
+  "scripts/download_runtime.py": {
+    "bytes": 1541,
+    "sha256": "acd9aa61cb025ddf299cb7d944f7d98951faac216d4a163631be862b1df0ce61"
+  },
+  "scripts/download_weights.py": {
+    "bytes": 2516,
+    "sha256": "65c45ac4461a2d910de85ddc09a0af42383239ec13720aba46eae0a0494d0a9b"
+  }
+}
